@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcJmG+LOHswkn8YHDRgjWUvuHybeio0wxXfUAHq+39I='; style-src 'sha256-E8UpmtH8i2TEFOPRBbwQXPSW5xUi34paFM+lXv3BfNs='; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WcJmG+LOHswkn8YHDRgjWUvuHybeio0wxXfUAHq+39I='; style-src 'sha256-WIVlkthxcPXMwAXTqgiQerfruSUaaUlKw1a5B8xsjWA='; connect-src 'none'; img-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Check GeodeMind records</title>
 <style>
-:root{--bg:#06070c;--card:#2d5086;--line:#a7b9d3;--text:#fff;--muted:#cdc6dc;--ink:#e2b057;--btn:#0f9982;--ok:#8fdec2;--warn:#E8C07A;--bad:#F09AA0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+:root{--bg:#06070c;--card:#2d5086;--line:#a7b9d3;--text:#fff;--muted:#cdc6dc;--ink:#e2b057;--btn:#0c8370;--ok:#8fdec2;--warn:#E8C07A;--bad:#F09AA0;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:2rem}
 .wrap{max-width:680px;margin:0 auto}h1{font-size:clamp(24px,4vw,34px);margin:.2rem 0}
 .sub{color:var(--muted);margin:.3rem 0 1.5rem}
@@ -24,24 +24,24 @@ ul{margin:.7rem 0 0;padding-left:1.15rem}li{margin:.3rem 0;color:var(--muted)}
 <h1>Check GeodeMind records</h1>
 <p class="sub">Someone who uses GeodeMind sent you their records, or a single receipt. This page checks them here, in your browser. Nothing is uploaded: the page carries a lock (a Content Security Policy) that stops it from connecting to any address, and your browser's Network tab shows that nothing leaves.</p>
 <div class="card">
-<label>A records file someone sent you (.json)</label><input type="file" id="records" accept="application/json,.json">
-<label>The sender's public key — their public-key.json (optional: the file carries one)</label><input type="file" id="recpub">
-<button id="gorecords">Check the records</button><p class="hint" id="recmsg"></p>
-<div id="recverdict"></div><ul id="recout"></ul><p class="limits" id="recwho"></p>
+<label for="records">A records file someone sent you (.json)</label><input type="file" id="records" accept="application/json,.json">
+<label for="recpub">The sender's public key — their public-key.json (optional: the file carries one)</label><input type="file" id="recpub">
+<button id="gorecords">Check the records</button><p class="hint" id="recmsg" role="status"></p>
+<div aria-live="polite"><div id="recverdict"></div><ul id="recout"></ul><p class="limits" id="recwho"></p></div>
 </div>
 <div class="card">
-<label>One receipt (.json)</label><input type="file" id="rcpt" accept="application/json,.json">
-<label>The message it describes, if you have it (optional)</label><input type="file" id="payload">
-<label>The sender's public key — their public-key.json, or the key as hex (optional)</label><input type="file" id="pub">
-<button id="go">Check</button><p class="hint" id="msg"></p>
-<div class="result" id="result" hidden>
+<label for="rcpt">One receipt (.json)</label><input type="file" id="rcpt" accept="application/json,.json">
+<label for="payload">The message it describes, if you have it (optional)</label><input type="file" id="payload">
+<label for="pub">The sender's public key — their public-key.json, or the key as hex (optional)</label><input type="file" id="pub">
+<button id="go">Check</button><p class="hint" id="msg" role="status"></p>
+<div aria-live="polite"><div class="result" id="result" hidden>
 <div id="verdict"></div><p class="keyline" id="keyline"></p><ul id="detail"></ul><p class="limits" id="siglimit"></p><p class="limits" id="limits"></p><p class="caveat" id="caveat"></p><p class="mono" id="hashline"></p>
-</div></div>
+</div></div></div>
 <div class="card">
-<label>Several receipts from one computer — to see whether any numbers are missing or repeated</label><input type="file" id="many" multiple accept="application/json,.json">
-<label>The sender's public key (optional)</label><input type="file" id="manypub">
-<button id="gomany">Check them together</button><p class="hint" id="manymsg"></p>
-<ul id="manyout"></ul>
+<label for="many">Several receipts from one computer — to see whether any numbers are missing or repeated</label><input type="file" id="many" multiple accept="application/json,.json">
+<label for="manypub">The sender's public key (optional)</label><input type="file" id="manypub">
+<button id="gomany">Check them together</button><p class="hint" id="manymsg" role="status"></p>
+<ul id="manyout" aria-live="polite"></ul>
 </div>
 <h2 class="invite">We invite you to double-check our work</h2>
 <p class="hint">What this page can and cannot tell you is printed with every result. A record shows how many values from the sender's list were replaced before a message left, and fingerprints what left; it cannot show that a message was safe, and it says nothing about anything that was not on their list. Found something it missed, or something awkward in how this reads or works? Write to geodemind@geodeforge.com.</p>
