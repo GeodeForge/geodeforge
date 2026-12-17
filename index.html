@@ -17,7 +17,7 @@
 <meta name="twitter:description" content="A one-person studio crafting open-source web tools that do what they say — and let you check, right in your browser."/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GeodeForge","url":"https://geodeforge.com/","description":"GeodeForge is a one-person studio that crafts open-source tools that do what they say, and let you check — in your browser."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeodeForge","url":"https://geodeforge.com/"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"GeodeQR","url":"https://geodeforge.com/geodeqr/"},{"@type":"ListItem","position":2,"name":"GeodePDF","url":"https://geodeforge.com/geodepdf/"},{"@type":"ListItem","position":3,"name":"GeodeCode","url":"https://geodeforge.com/geodecode/"},{"@type":"ListItem","position":4,"name":"GeodeQuill","url":"https://geodeforge.com/geodequill/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"GeodeQR","url":"https://geodeforge.com/geodeqr/"},{"@type":"ListItem","position":2,"name":"GeodePDF","url":"https://geodeforge.com/geodepdf/"},{"@type":"ListItem","position":3,"name":"GeodeCode","url":"https://geodeforge.com/geodecode/"},{"@type":"ListItem","position":4,"name":"GeodeQuill","url":"https://geodeforge.com/geodequill/"},{"@type":"ListItem","position":5,"name":"Taskbar System HUD","url":"https://github.com/GeodeForge/taskbar-system-hud"}]}</script>
 <style>
 :root{
 
@@ -164,6 +164,8 @@ footer a{color:var(--muted)}
       <span class="go">Open →</span></a>
       <a class="card" href="/geodequill/"><h3>GeodeQuill</h3><p>Teach your AI app to write in your voice, in the tone you pick. Works inside Claude, ChatGPT on plans with skills, and other AI apps.</p>
       <span class="go">Open →</span></a>
+      <a class="card" href="https://github.com/GeodeForge/taskbar-system-hud"><h3>Taskbar System HUD</h3><p>Live CPU, RAM, GPU and network meters on your Windows 11 taskbar, in the space you are not using. Free and open source.</p>
+      <span class="go">Open →</span></a>
       <div class="card soon"><h3>GeodeMind</h3><p>Replaces the names on your list in what you send to AI sites, and strips hidden details like authors and photo locations from your files.</p></div></noscript>
     </div>
   </section>
@@ -175,7 +177,8 @@ footer a{color:var(--muted)}
     <p>Open your browser's developer tools, switch to the Network tab, and open any of our
     browser tools — GeodeQR, GeodePDF, GeodeCode — and nothing leaves your device.
     GeodeQuill works inside your AI app instead, so what you write there goes to that
-    app's maker, never to us.</p>
+    app's maker, never to us. Taskbar System HUD is a small Windows program. It makes no
+    network connections unless you turn on its top speed line.</p>
     <p><a href="https://github.com/GeodeForge" rel="noopener">The whole source is on
     GitHub. Read it. Fork it. Run it offline.</a></p>
     <p>Found a bug, or a claim that doesn't hold up? Tell us — an example helps enormously,
@@ -216,6 +219,10 @@ const TOOLS = [
     pitch: 'Teach your AI app to write in your voice, in the tone you pick. ' +
            'Works inside Claude, ChatGPT on plans with skills, and other AI apps.',
     href: '/geodequill/', status: 'live', icon: 'assets/geodequill-icon.svg' },
+  { name: 'Taskbar System HUD',
+    pitch: 'Live CPU, RAM, GPU and network meters on your Windows 11 taskbar, ' +
+           'in the space you are not using. Free and open source.',
+    href: 'https://github.com/GeodeForge/taskbar-system-hud', status: 'live', icon: 'assets/hud-icon.svg' },
   { name: 'GeodeMind',
     pitch: 'Replaces the names on your list in what you send to AI sites, and strips ' +
            'hidden details like authors and photo locations from your files.',

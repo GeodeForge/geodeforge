@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34" role="img" aria-label="Taskbar System HUD">
+<rect x="1" y="4" width="32" height="26" rx="5" fill="#14161f" stroke="#a7b9d3" stroke-opacity=".45"/>
+<path d="M5 9.5h24" stroke="#8fdec2" stroke-width="1.4"/>
+<path d="M5 24l4-3 3 2 4-9 4 7 3-4 3 2 3-5" fill="none" stroke="#e2b057" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
