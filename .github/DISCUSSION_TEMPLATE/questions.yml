@@ -1,0 +1,25 @@
+body:
+  - type: markdown
+    attributes:
+      value: Everything posted here is public, so please leave out personal details, passwords, keys and private files.
+  - type: dropdown
+    id: product
+    attributes:
+      label: Product
+      options:
+        - GeodeQuill
+        - GeodePDF
+        - GeodeQR
+        - GeodeCode
+        - Taskbar System HUD
+        - The website
+        - All of them, or none in particular
+    validations:
+      required: true
+  - type: textarea
+    id: text
+    attributes:
+      label: Your question
+      description: Say what you are trying to do, and what you have tried so far.
+    validations:
+      required: true
