@@ -50,12 +50,19 @@ nav a:hover{color:var(--ink)}
 .card{display:flex;flex-direction:column;gap:10px;background:var(--card);
       border:1px solid var(--line);border-radius:14px;padding:18px;
       text-decoration:none;color:var(--text)}
-a.card:hover{border-color:var(--gem)}
+a.card:hover,.card.two:hover{border-color:var(--gem)}
 .card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .card img{width:34px;height:34px}
 .card h3{margin:0;font-size:16px;font-weight:600;color:#fff}
 .card p{margin:0;font-size:14px;color:var(--muted)}
 .card .go{margin-top:auto;font-size:14px;color:var(--ink)}
+/* A card with a second link: "Open" covers the whole card, and the second link sits on top of it. */
+.card.two{position:relative}
+.card.two .go{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
+.card.two .go a{text-decoration:none}
+.card.two .go a:hover{text-decoration:underline}
+.card.two .open::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card.two .tour{position:relative;z-index:1;padding:8px;margin:-8px}
 .card.soon{border-style:dashed;background:#192B3A}
 .card.soon h3{color:var(--muted)}
 .card.soon .slot{width:34px;height:34px;border:2px dashed var(--line);border-radius:9px}
@@ -164,8 +171,8 @@ footer a{color:var(--muted)}
       <span class="go">Open →</span></a>
       <a class="card" href="/geodequill/"><h3>GeodeQuill</h3><p>Teach your AI app to write in your voice, in the tone you pick. Works inside Claude, ChatGPT on plans with skills, and other AI apps.</p>
       <span class="go">Open →</span></a>
-      <a class="card" href="https://github.com/GeodeForge/taskbar-system-hud"><h3>Taskbar System HUD</h3><p>Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server and sixteen more, with a log, MCP connectivity, and alerts.</p>
-      <span class="go">Open →</span></a>
+      <div class="card two"><h3>Taskbar System HUD</h3><p>Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server and sixteen more, with a log, MCP connectivity, and alerts.</p>
+      <div class="go"><a class="open" href="https://github.com/GeodeForge/taskbar-system-hud" aria-label="Open Taskbar System HUD">Open →</a><a class="tour" href="https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ" aria-label="Watch the tour of Taskbar System HUD">Watch the tour →</a></div></div>
       <div class="card soon"><h3>ID Decoy</h3><p>Replaces the names on your list in what you send to AI sites, and strips hidden details like authors and photo locations from your files.</p></div></noscript>
     </div>
   </section>
@@ -225,7 +232,8 @@ const TOOLS = [
   { name: 'Taskbar System HUD',
     pitch: 'Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server ' +
            'and sixteen more, with a log, MCP connectivity, and alerts.',
-    href: 'https://github.com/GeodeForge/taskbar-system-hud', status: 'live', icon: 'assets/hud-icon.svg' },
+    href: 'https://github.com/GeodeForge/taskbar-system-hud', tour: 'https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ',
+    status: 'live', icon: 'assets/hud-icon.svg' },
   { name: 'ID Decoy',
     pitch: 'Replaces the names on your list in what you send to AI sites, and strips ' +
            'hidden details like authors and photo locations from your files.',
@@ -236,9 +244,9 @@ const TOOLS = [
   var shelf = document.getElementById('shelf');
   TOOLS.forEach(function (t) {
     var live = t.status === 'live';
-    var card = document.createElement(live ? 'a' : 'div');
-    card.className = 'card' + (live ? '' : ' soon');
-    if (live) card.href = t.href;
+    var card = document.createElement(live && !t.tour ? 'a' : 'div');
+    card.className = 'card' + (live ? '' : ' soon') + (t.tour ? ' two' : '');
+    if (live && !t.tour) card.href = t.href;
 
     var top = document.createElement('div');
     top.className = 'top';
@@ -266,7 +274,16 @@ const TOOLS = [
       p.textContent = t.pitch;
       card.appendChild(p);
     }
-    if (live) {
+    if (t.tour) {
+      var row = document.createElement('div');
+      row.className = 'go';
+      [['open', t.href, 'Open →', 'Open ' + t.name], ['tour', t.tour, 'Watch the tour →', 'Watch the tour of ' + t.name]].forEach(function (l) {
+        var a = document.createElement('a');
+        a.className = l[0]; a.href = l[1]; a.textContent = l[2]; a.setAttribute('aria-label', l[3]);
+        row.appendChild(a);
+      });
+      card.appendChild(row);
+    } else if (live) {
       var go = document.createElement('span');
       go.className = 'go';
       go.textContent = 'Open →';
