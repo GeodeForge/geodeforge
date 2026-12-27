@@ -115,7 +115,7 @@ footer a{color:var(--muted)}
 .gfband{position:relative}
 .gfband::before{content:"";position:absolute;left:0;right:0;top:50%;height:110px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:url(/assets/band-velvet.webp) 50% 50%/min(108vw,1040px) 100% no-repeat}
 .gfband~.gfband::before{top:calc(50% - 55px);bottom:0;height:auto;transform:none;background-position:50% 0;background-size:min(108vw,1040px) 110px}
-.gemlight{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
+.gemlight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
 .gemlight::-webkit-media-controls{display:none!important}
 .gfband .gemlight{--gems:url(/assets/band-cluster.webp)}
 @media (prefers-reduced-motion:reduce){.gemlight{display:none}}
@@ -331,7 +331,7 @@ const TOOLS = [
   if (!window.matchMedia || !window.IntersectionObserver) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)');
   var films = [].slice.call(document.querySelectorAll('video.gemlight'));
-  var over = false;
+  var over = false, ending = false;
   function update() {
     var splash = document.getElementById('splash');
     films.forEach(function (v) {
@@ -339,17 +339,26 @@ const TOOLS = [
       var go = !over && !calm.matches && v.inView && (first || !splash);
       if (go && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       else if (!go && !v.paused) v.pause();
-      if (over) v.style.display = 'none';
     });
   }
   var eye = new IntersectionObserver(function (list) {
     list.forEach(function (e) { e.target.inView = e.isIntersecting; });
     update();
   });
-  films.forEach(function (v) { v.addEventListener('play', update); eye.observe(v); });
+  /* The film shows the gems in moving light over the still picture. It fades in when it starts to play and fades out at the end. */
+  films.forEach(function (v) {
+    v.style.transition = 'opacity .6s';
+    if (v.paused || v.readyState < 3) v.style.opacity = 0;
+    v.addEventListener('playing', function () { if (!ending) v.style.opacity = 1; });
+    v.addEventListener('play', update); eye.observe(v);
+  });
   if (calm.addEventListener) calm.addEventListener('change', update);
   window.addEventListener('splashgone', update);
-  setTimeout(function () { over = true; update(); }, 120000);
+  setTimeout(function () {
+    ending = true;
+    films.forEach(function (v) { v.style.opacity = 0; });
+    setTimeout(function () { over = true; update(); films.forEach(function (v) { v.style.display = 'none'; }); }, 800);
+  }, 120000);
 })();
 </script>
 </body>
