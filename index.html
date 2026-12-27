@@ -78,7 +78,7 @@ footer{max-width:960px;margin:0 auto;padding:22px 20px 40px;display:flex;
        justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
 footer a{color:var(--muted)}
 
-#splash{position:fixed;inset:0;z-index:50;background:#06070c;display:none;
+#splash{position:fixed;inset:0;z-index:50;background:#05060a;overflow:hidden;display:none;
   flex-direction:column;gap:26px;
   align-items:center;justify-content:center;opacity:1;transition:opacity .6s ease}
 
@@ -89,25 +89,54 @@ footer a{color:var(--muted)}
 #splash.on{display:flex}
 
 #splash.out{opacity:0}
-#splash img{width:min(78vmin,820px);height:auto;display:block}
+#splash #enter{position:relative;z-index:2}
+#splash::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:url(/assets/splash-grain.webp) 0 0/128px}
+#splash .logo{position:relative;flex:none;width:min(78vmin,820px);aspect-ratio:1}
+#splash .logo::before{content:"";position:absolute;left:50.7%;top:45.2%;width:120%;height:120%;transform:translate(-50%,-50%);background:url(/assets/splash-glow.webp) 0 0/100% 100%}
+#splash .gems{position:absolute;z-index:2;inset:0;isolation:isolate}
+#splash .gems img{position:absolute;left:9%;top:3%;width:84%;height:84%}
+#splash .gemlight{--gems:url(/assets/band-cluster.webp);inset:auto;left:7.349%;top:1.074%;width:86.694%;height:86.694%}
+#splash .word{position:absolute;z-index:2;display:block}
+#splash .w1{left:21.659%;top:83.649%;width:56.781%;height:9.929%}
+#splash .w2{left:28.560%;top:93.126%;width:42.870%;height:5.068%}
+@media (max-width:720px),(max-height:720px){
+#splash .logo{margin-bottom:min(5vmin,24px)}
+#splash .w1{left:12%;top:83.4%;width:76%;height:13.29%}
+#splash .w2{left:16.95%;top:97.1%;width:66.1%;height:7.815%}
+}
+@media (max-height:480px){#splash{gap:8px}#splash .logo{width:70vmin}}
 
 .gfband{background:none;display:flex;align-items:center;justify-content:center;
   gap:clamp(10px,2.4vw,24px);padding:14px 16px 9px}
 .gfband img{display:block}
-.gfband .b-wm{height:clamp(19px,3vw,30px);width:auto}
-.gfband .b-cl{height:clamp(38px,6vw,58px);width:auto}
-.gfband .b-st{height:clamp(11px,1.8vw,18px);width:auto}
+.gfband .b-wm{height:clamp(20.27px,3.2vw,32px);width:auto}
+.gfband .b-cl{position:relative;isolation:isolate;flex:none;width:clamp(38px,6vw,58px);height:clamp(38px,6vw,58px);transform:translateX(.56%)}
+.gfband .b-cl img{width:100%;height:100%}
+.gfband{position:relative}
+.gfband::before{content:"";position:absolute;left:0;right:0;top:50%;height:110px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:url(/assets/band-velvet.webp) 50% 50%/min(108vw,1040px) 100% no-repeat}
+.gfband~.gfband::before{top:calc(50% - 55px);bottom:0;height:auto;transform:none;background-position:50% 0;background-size:min(108vw,1040px) 110px}
+.gemlight{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
+.gemlight::-webkit-media-controls{display:none!important}
+.gfband .gemlight{--gems:url(/assets/band-cluster.webp)}
+@media (prefers-reduced-motion:reduce){.gemlight{display:none}}
+.gfband .b-st{height:clamp(14.67px,2.4vw,24px);width:auto}
 @media print{.gfband{display:none}}
 </style>
 </head>
 <body>
 
 <div id="splash" aria-hidden="true">
-  <picture>
-    <source type="image/webp" media="(max-width:720px)" srcset="assets/poster-900.webp"/>
-    <source type="image/webp" srcset="assets/poster-1600.webp"/>
-    <img src="assets/poster-1600.jpg" alt="" width="1600" height="1600"/>
-  </picture>
+  <div class="logo">
+    <div class="gems">
+      <picture>
+        <source type="image/webp" media="(max-width:720px)" srcset="assets/splash-gems-900.webp"/>
+        <img src="assets/splash-gems-1600.webp" alt="" width="1344" height="1344"/>
+      </picture>
+      <video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.av1.mp4" type='video/mp4; codecs="av01.0.01M.08"'/><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.mp4" type="video/mp4"/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.mp4" type="video/mp4"/></video>
+    </div>
+    <img class="word w1" src="assets/band-wordmark.svg" alt=""/>
+    <img class="word w2" src="assets/band-strap.svg" alt=""/>
+  </div>
   <button id="enter" type="button">Enter</button>
 </div>
 <script>
@@ -121,22 +150,22 @@ footer a{color:var(--muted)}
   function go() {
     if (gone || !s) return; gone = true;
     s.classList.add('out');
-    setTimeout(function () { if (s) { s.remove(); s = null; } }, 700);
+    setTimeout(function () { if (s) { s.remove(); s = null; window.dispatchEvent(new Event('splashgone')); } }, 700);
   }
   setTimeout(function () {
     ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(function (t) {
       window.addEventListener(t, go, { once: true, passive: true });
     });
   }, 400);
-  if (img) { img.addEventListener('error', function () { gone = true; if (s) { s.remove(); s = null; } }); }
+  if (img) { img.addEventListener('error', function () { gone = true; if (s) { s.remove(); s = null; window.dispatchEvent(new Event('splashgone')); } }); }
 })();
 
 </script>
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
-  <img class="b-wm" src="assets/band-wordmark.webp" alt="" width="588" height="96"/>
-  <img class="b-cl" src="assets/band-cluster.webp" alt="" width="320" height="320"/>
-  <img class="b-st" src="assets/band-strap.webp" alt="" width="649" height="56"/>
+  <img class="b-wm" src="assets/band-wordmark.svg" alt="" width="183" height="32"/>
+  <span class="b-cl"><img src="assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
+  <img class="b-st" src="assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
 <header class="bar">
@@ -208,9 +237,9 @@ footer a{color:var(--muted)}
 </footer>
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
-  <img class="b-wm" src="assets/band-wordmark.webp" alt="" width="588" height="96"/>
-  <img class="b-cl" src="assets/band-cluster.webp" alt="" width="320" height="320"/>
-  <img class="b-st" src="assets/band-strap.webp" alt="" width="649" height="56"/>
+  <img class="b-wm" src="assets/band-wordmark.svg" alt="" width="183" height="32"/>
+  <span class="b-cl"><img src="assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
+  <img class="b-st" src="assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
 <script>
@@ -294,6 +323,34 @@ const TOOLS = [
   });
 })();
 
+</script>
+<script>
+/* The light on the gems. It rests under the opening screen, out of view, and for visitors who ask for less motion.
+   It stops for good after two minutes. */
+(function () {
+  if (!window.matchMedia || !window.IntersectionObserver) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var films = [].slice.call(document.querySelectorAll('video.gemlight'));
+  var over = false;
+  function update() {
+    var splash = document.getElementById('splash');
+    films.forEach(function (v) {
+      var first = splash && splash.contains(v);
+      var go = !over && !calm.matches && v.inView && (first || !splash);
+      if (go && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!go && !v.paused) v.pause();
+      if (over) v.style.display = 'none';
+    });
+  }
+  var eye = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { e.target.inView = e.isIntersecting; });
+    update();
+  });
+  films.forEach(function (v) { v.addEventListener('play', update); eye.observe(v); });
+  if (calm.addEventListener) calm.addEventListener('change', update);
+  window.addEventListener('splashgone', update);
+  setTimeout(function () { over = true; update(); }, 120000);
+})();
 </script>
 </body>
 </html>

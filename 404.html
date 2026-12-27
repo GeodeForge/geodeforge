@@ -36,18 +36,26 @@ footer a{color:var(--muted)}
 .gfband{background:none;display:flex;align-items:center;justify-content:center;
   gap:clamp(10px,2.4vw,24px);padding:14px 16px 9px}
 .gfband img{display:block}
-.gfband .b-wm{height:clamp(19px,3vw,30px);width:auto}
-.gfband .b-cl{height:clamp(38px,6vw,58px);width:auto}
-.gfband .b-st{height:clamp(11px,1.8vw,18px);width:auto}
+.gfband .b-wm{height:clamp(20.27px,3.2vw,32px);width:auto}
+.gfband .b-cl{position:relative;isolation:isolate;flex:none;width:clamp(38px,6vw,58px);height:clamp(38px,6vw,58px);transform:translateX(.56%)}
+.gfband .b-cl img{width:100%;height:100%}
+.gfband{position:relative}
+.gfband::before{content:"";position:absolute;left:0;right:0;top:50%;height:110px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:url(/assets/band-velvet.webp) 50% 50%/min(108vw,1040px) 100% no-repeat}
+.gfband~.gfband::before{top:calc(50% - 55px);bottom:0;height:auto;transform:none;background-position:50% 0;background-size:min(108vw,1040px) 110px}
+.gemlight{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:screen;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
+.gemlight::-webkit-media-controls{display:none!important}
+.gfband .gemlight{--gems:url(/assets/band-cluster.webp)}
+@media (prefers-reduced-motion:reduce){.gemlight{display:none}}
+.gfband .b-st{height:clamp(14.67px,2.4vw,24px);width:auto}
 @media print{.gfband{display:none}}
 </style>
 </head>
 <body>
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
-  <img class="b-wm" src="/assets/band-wordmark.webp" alt="" width="588" height="96"/>
-  <img class="b-cl" src="/assets/band-cluster.webp" alt="" width="320" height="320"/>
-  <img class="b-st" src="/assets/band-strap.webp" alt="" width="649" height="56"/>
+  <img class="b-wm" src="/assets/band-wordmark.svg" alt="" width="183" height="32"/>
+  <span class="b-cl"><img src="/assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.mp4" type="video/mp4"/></video></span>
+  <img class="b-st" src="/assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
 <main>
@@ -89,10 +97,38 @@ footer a{color:var(--muted)}
 </footer>
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
-  <img class="b-wm" src="/assets/band-wordmark.webp" alt="" width="588" height="96"/>
-  <img class="b-cl" src="/assets/band-cluster.webp" alt="" width="320" height="320"/>
-  <img class="b-st" src="/assets/band-strap.webp" alt="" width="649" height="56"/>
+  <img class="b-wm" src="/assets/band-wordmark.svg" alt="" width="183" height="32"/>
+  <span class="b-cl"><img src="/assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.mp4" type="video/mp4"/></video></span>
+  <img class="b-st" src="/assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
+<script>
+/* The light on the gems. It rests under the opening screen, out of view, and for visitors who ask for less motion.
+   It stops for good after two minutes. */
+(function () {
+  if (!window.matchMedia || !window.IntersectionObserver) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var films = [].slice.call(document.querySelectorAll('video.gemlight'));
+  var over = false;
+  function update() {
+    var splash = document.getElementById('splash');
+    films.forEach(function (v) {
+      var first = splash && splash.contains(v);
+      var go = !over && !calm.matches && v.inView && (first || !splash);
+      if (go && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!go && !v.paused) v.pause();
+      if (over) v.style.display = 'none';
+    });
+  }
+  var eye = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { e.target.inView = e.isIntersecting; });
+    update();
+  });
+  films.forEach(function (v) { v.addEventListener('play', update); eye.observe(v); });
+  if (calm.addEventListener) calm.addEventListener('change', update);
+  window.addEventListener('splashgone', update);
+  setTimeout(function () { over = true; update(); }, 120000);
+})();
+</script>
 </body>
 </html>
