@@ -95,7 +95,7 @@ footer a{color:var(--muted)}
 #splash .logo::before{content:"";position:absolute;left:50.7%;top:45.2%;width:120%;height:120%;transform:translate(-50%,-50%);background:url(/assets/splash-glow.webp) 0 0/100% 100%}
 #splash .gems{position:absolute;z-index:2;inset:0;isolation:isolate}
 #splash .gems img{position:absolute;left:9%;top:3%;width:84%;height:84%}
-#splash .gemlight{--gems:url(/assets/band-cluster.webp);inset:auto;left:7.349%;top:1.074%;width:86.694%;height:86.694%}
+#splash .gemlight{--gems:url(/assets/gems-mask.webp);inset:auto;left:7.349%;top:1.074%;width:86.694%;height:86.694%}
 #splash .word{position:absolute;z-index:2;display:block}
 #splash .w1{left:21.659%;top:83.649%;width:56.781%;height:9.929%}
 #splash .w2{left:28.560%;top:93.126%;width:42.870%;height:5.068%}
@@ -117,7 +117,7 @@ footer a{color:var(--muted)}
 .gfband~.gfband::before{top:calc(50% - 55px);bottom:0;height:auto;transform:none;background-position:50% 0;background-size:min(108vw,1040px) 110px}
 .gemlight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
 .gemlight::-webkit-media-controls{display:none!important}
-.gfband .gemlight{--gems:url(/assets/band-cluster.webp)}
+.gfband .gemlight{--gems:url(/assets/gems-band.webp)}
 @media (prefers-reduced-motion:reduce){.gemlight{display:none}}
 .gfband .b-st{height:clamp(14.67px,2.4vw,24px);width:auto}
 @media print{.gfband{display:none}}
@@ -132,7 +132,7 @@ footer a{color:var(--muted)}
         <source type="image/webp" media="(max-width:720px)" srcset="assets/splash-gems-900.webp"/>
         <img src="assets/splash-gems-1600.webp" alt="" width="1344" height="1344"/>
       </picture>
-      <video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.av1.mp4" type='video/mp4; codecs="av01.0.01M.08"'/><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.mp4" type="video/mp4"/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.mp4" type="video/mp4"/></video>
+      <video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1"><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.av1.mp4" type='video/mp4; codecs="av01.0.04M.08"'/><source media="(max-width:720px) and (prefers-reduced-motion:no-preference)" src="assets/splash-light-480.mp4" type="video/mp4"/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.av1.mp4" type='video/mp4; codecs="av01.0.05M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/splash-light.mp4" type="video/mp4"/></video>
     </div>
     <img class="word w1" src="assets/band-wordmark.svg" alt=""/>
     <img class="word w2" src="assets/band-strap.svg" alt=""/>
@@ -164,7 +164,7 @@ footer a{color:var(--muted)}
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
   <img class="b-wm" src="assets/band-wordmark.svg" alt="" width="183" height="32"/>
-  <span class="b-cl"><img src="assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
+  <span class="b-cl"><img src="assets/gems-band.webp" alt="" width="320" height="320"/><video class="gemlight" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
   <img class="b-st" src="assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
@@ -238,7 +238,7 @@ footer a{color:var(--muted)}
 
 <div class="gfband" role="img" aria-label="GeodeForge — artisan webtool design">
   <img class="b-wm" src="assets/band-wordmark.svg" alt="" width="183" height="32"/>
-  <span class="b-cl"><img src="assets/band-cluster.webp" alt="" width="320" height="320"/><video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
+  <span class="b-cl"><img src="assets/gems-band.webp" alt="" width="320" height="320"/><video class="gemlight" muted loop playsinline preload="none" disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="assets/band-light.mp4" type="video/mp4"/></video></span>
   <img class="b-st" src="assets/band-strap.svg" alt="" width="203" height="24"/>
 </div>
 
