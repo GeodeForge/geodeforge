@@ -4,19 +4,19 @@
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>GeodeForge — web tools, rebuilt for clarity</title>
-<meta name="description" content="A one-person studio crafting open-source web tools that do what they say — and let you check, right in your browser."/>
+<meta name="description" content="A one-person studio crafting open-source, privacy-minded tools that do what they say — and let you check for yourself."/>
 <link rel="icon" href="assets/logo-favicon-64.png" type="image/png"/>
 <script src="/assets/icon-glint.js" defer></script>
 <link rel="canonical" href="https://geodeforge.com/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:site_name" content="GeodeForge"/>
 <meta property="og:title" content="GeodeForge — web tools, rebuilt for clarity"/>
-<meta property="og:description" content="A one-person studio crafting open-source web tools that do what they say — and let you check, right in your browser."/>
+<meta property="og:description" content="A one-person studio crafting open-source, privacy-minded tools that do what they say — and let you check for yourself."/>
 <meta property="og:url" content="https://geodeforge.com/"/>
 <meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="GeodeForge — web tools, rebuilt for clarity"/>
-<meta name="twitter:description" content="A one-person studio crafting open-source web tools that do what they say — and let you check, right in your browser."/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GeodeForge","url":"https://geodeforge.com/","description":"GeodeForge is a one-person studio that crafts open-source tools that do what they say, and let you check — in your browser."}</script>
+<meta name="twitter:description" content="A one-person studio crafting open-source, privacy-minded tools that do what they say — and let you check for yourself."/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"GeodeForge","url":"https://geodeforge.com/","description":"GeodeForge is a one-person studio that crafts open-source, privacy-minded tools that do what they say, and let you check for yourself."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GeodeForge","url":"https://geodeforge.com/"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"GeodeQR","url":"https://geodeforge.com/geodeqr/"},{"@type":"ListItem","position":2,"name":"GeodePDF","url":"https://geodeforge.com/geodepdf/"},{"@type":"ListItem","position":3,"name":"GeodeCode","url":"https://geodeforge.com/geodecode/"},{"@type":"ListItem","position":4,"name":"GeodeQuill","url":"https://geodeforge.com/geodequill/"},{"@type":"ListItem","position":5,"name":"Taskbar System HUD","url":"https://github.com/GeodeForge/taskbar-system-hud"}]}</script>
 <style>
@@ -47,29 +47,6 @@ nav a:hover{color:var(--ink)}
 .hero{padding-top:16px}
 .sub{color:var(--muted);margin:0;max-width:58ch;font-size:17px}
 
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:1fr;gap:16px;margin-top:18px}
-.card{display:flex;flex-direction:column;gap:10px;background:var(--card);
-      border:1px solid var(--line);border-radius:14px;padding:18px;
-      text-decoration:none;color:var(--text)}
-a.card:hover,.card.two:hover{border-color:var(--gem)}
-.card .top{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.card img{width:34px;height:34px}
-.card h3{margin:0;font-size:16px;font-weight:600;color:#fff}
-.card p{margin:0;font-size:14px;color:var(--muted)}
-.card .go{margin-top:auto;font-size:14px;color:var(--ink)}
-/* A card with a second link: "Open" covers the whole card, and the second link sits on top of it. */
-.card.two{position:relative}
-.card.two .go{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px}
-.card.two .go a{text-decoration:none}
-.card.two .go a:hover{text-decoration:underline}
-.card.two .open::after{content:"";position:absolute;inset:0;border-radius:14px}
-.card.two .tour{position:relative;z-index:1;padding:8px;margin:-8px}
-.card.soon{border-style:dashed;background:#192B3A}
-.card.soon h3{color:var(--muted)}
-.card.soon .slot{width:34px;height:34px;border:2px dashed var(--line);border-radius:9px}
-.status{font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
-.status.live{color:var(--ok);border:1px solid currentColor}
-.status.soon{color:var(--muted);border:1px dashed var(--line)}
 
 .method p{color:var(--muted);margin:0 0 10px;font-size:16px}
 .method .kicker{font-style:italic;color:var(--way);margin:6px 0 0}
@@ -121,7 +98,132 @@ footer a{color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.gemlight{display:none}}
 .gfband .b-st{height:clamp(14.67px,2.4vw,24px);width:auto}
 @media print{.gfband{display:none}}
+main,.bar,footer{max-width:1220px}
+.hero{padding-bottom:12px;border:0}#tools{padding-top:20px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.cards,.names ul{list-style:none;margin:0;padding:0}
+.card{position:relative;display:flex;flex-direction:column;overflow:hidden;border-radius:18px;color:#fff;
+background:#060f1d linear-gradient(150deg,#11273c,#060f1d 75%);border:1px solid #2f4762}
+.pic{position:relative;flex:none;height:210px;overflow:hidden;border-radius:17px 17px 0 0;
+background:radial-gradient(58% 34% at 50% 72%,#59add355,transparent 70%),radial-gradient(90% 80% at 50% 66%,#0e2b4e,#0a172b 55%,#02060d)}
+.pic::before{content:"";position:absolute;left:-60%;right:-60%;top:72%;height:90%;transform:perspective(220px) rotateX(62deg);transform-origin:50% 0;
+background:repeating-linear-gradient(90deg,#33b7f31f 0 1px,transparent 1px 44px),repeating-linear-gradient(#33b7f31f 0 1px,transparent 1px 44px);-webkit-mask:linear-gradient(#000,transparent 80%);mask:linear-gradient(#000,transparent 80%)}
+.sc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.txt{display:flex;flex-direction:column;gap:9px;flex:1;padding:15px 18px 16px}
+.top{display:flex;align-items:center;gap:10px}
+.top img{width:34px;height:34px;flex:none}
+.top h3{margin:0;font-size:18px;font-weight:600;line-height:1.25;flex:1}
+.card p{margin:0;font-size:14.5px;line-height:1.5;color:#c3cede}
+.card .go{margin-top:auto;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 18px;font-size:15px;font-weight:600}
+.go a{text-decoration:none;padding:6px 0}
+.go a:hover{text-decoration:underline}
+.go .open::after{content:"";position:absolute;inset:0;border-radius:18px}
+.go .tour{position:relative;z-index:1}
+.status{font-size:12px;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.status.live{color:var(--ok);border:1px solid currentColor}
+.status.soon{color:var(--muted);border:1px dashed var(--line)}
+.card.soon{border-style:dashed;border-color:#4d6684}
+.card:has(a:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.go a:focus-visible{outline:none;text-decoration:underline}
+.names a:focus-visible,.names button:focus-visible,.ctl button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.card:hover{border-color:#7bd5f3}}
+html:not(.js) .ring .cards{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:20px}
+html:not(.js) .ring li{grid-column:span 2;display:grid}
+@media (max-width:999px){html:not(.js) .ring li{grid-column:span 3}}
+@media (max-width:640px){html:not(.js) .ring li{grid-column:span 6}
+}
+.ring .card::after{content:"";position:absolute;inset:0;pointer-events:none;background:#03060c;opacity:var(--d,0);border-radius:inherit;z-index:2}
+.js .ring{display:grid;grid-template-columns:266px minmax(0,1fr);gap:6px 26px;margin-top:16px}
+.names{display:block;align-self:center}
+html:not(.js) .names,html:not(.js) .ctl{display:none}
+.names li{position:relative;margin:2px 0}
+.names .key{position:absolute;inset:29px 6px 3px;width:auto;min-height:0;padding:2px 8px;border-radius:6px;background:#164145;color:var(--ink);font-size:13.5px;font-weight:600;line-height:1.35;z-index:3}
+.names .key:focus-visible{outline-offset:-2px}
+.names .key:not(:focus){clip-path:inset(50%);pointer-events:none}
+.names a,.names button{position:relative;display:block;width:100%;min-height:52px;padding:7px 14px 8px;border:0;border-radius:10px;font:inherit;text-align:left;text-decoration:none;color:#d3dbe6;cursor:pointer;
+background:linear-gradient(90deg,#164145 82%,#16414500) 0 0/0 100% no-repeat;transition:background-size .5s cubic-bezier(.65,0,.35,1),color .2s}
+.names b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.names b span{float:right;margin-top:1px;padding:0 7px;border:1px dashed #6f8199;border-radius:99px;font-size:11px;font-weight:400;line-height:17px;color:#9fb1c9}
+.names small{display:block;font-size:13px;line-height:1.35;color:#9fb1c9}
+.names [aria-current]{color:#fff;background-size:125% 100%}
+.names [aria-current] small{color:#c3dcdc}
+.names i{position:absolute;left:14px;right:14px;bottom:3px;height:2px;border-radius:1px;background:#33b7f3;transform:scaleX(0);transform-origin:0 0}
+.auto .names [aria-current] i{animation:gone var(--stay) linear forwards}
+.held .names i{animation-play-state:paused!important}
+@keyframes gone{to{transform:scaleX(1)}}
+.js .ring .stage{position:relative;height:calc(var(--h,398px) + 48px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;
+background:radial-gradient(46% 26% at 50% 88%,#1d6fa866,transparent 72%),radial-gradient(70% 60% at 50% 74%,#0b2340,transparent 74%);
+-webkit-mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.js .ring .stage.drag{cursor:grabbing}
+.js .ring .cards li{position:absolute;left:50%;top:26px;width:var(--w);margin-left:calc(var(--w)/-2);will-change:transform}
+.js .ring .card{height:var(--h,398px)}
+.js .ring .fit .card{height:auto}
+.js .ring .card.on{border-color:#31b3f1;box-shadow:0 0 0 1px #31b3f1,0 0 46px #0f4f7a99;border-style:solid}
+.ring{--w:384px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:12px}
+.js .ring .ctl{grid-column:2;order:3}
+.js .ring .stage{order:2}
+.ctl button{min-width:48px;height:44px;padding:0 16px;border:1px solid #45658a;border-radius:999px;background:#0b1a2c;color:#d3dbe6;font:inherit;font-size:14px;cursor:pointer}
+.ctl button:hover{border-color:#7bd5f3;color:#fff}
+.ctl svg{width:16px;height:16px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2.200;stroke-linecap:round;stroke-linejoin:round}
+.ctl .turn{min-width:148px;display:flex;align-items:center;justify-content:center;gap:9px}
+@media (forced-colors:active){.names [aria-current],.card.on{outline:2px solid}}
+@media (prefers-reduced-motion:reduce){.ctl .turn{display:none}}
+@media (max-width:820px){
+.js .ring{grid-template-columns:minmax(0,1fr);gap:10px}
+.names ul{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px}
+.names li{margin:0}
+.names [data-i]{min-height:46px;padding:5px 10px 7px}
+.names .key{inset:23px 4px 3px}
+.names b span{position:absolute;overflow:hidden;width:1px;height:1px;padding:0;border:0;clip-path:inset(50%)}
+.names b{font-size:14.5px}.names small{font-size:12px}.names i{left:10px;right:10px}
+.js .ring .ctl{grid-column:1}
+.js .ring .stage{margin:0 -20px;height:calc(var(--h,404px) + 32px)}
+.js .ring .cards li{top:14px}
+.ring{--w:min(300px,78vw)}
+.ring .pic{height:172px}
+.hero{padding-bottom:6px}#tools{padding-top:14px}
+}
+@media (prefers-reduced-motion:no-preference){
+.play .sc *{animation-fill-mode:backwards;animation-timing-function:cubic-bezier(.22,.8,.36,1)}
+.play .pl{animation:up .5s}
+.play .w{animation:rise .55s calc(.35s + var(--i)*.16s)}
+.scan{opacity:0}.play .scan{animation:scan 1.1s 2.5s cubic-bezier(.65,0,.35,1)}
+.play .fall{animation:fall .9s 1.9s cubic-bezier(.5,0,.9,.6)}.play .f1{--fx:-118px;--fy:-116px}.play .f2{--fx:96px;--fy:-56px;animation-delay:3s}
+.play .ok{animation:pop .4s 4.1s}.tick{stroke-dasharray:1}.play .tick{animation:draw .35s 4.35s}
+.play .rows text:first-child{animation:in .33s .1s}
+.play .was{animation:in .33s .5s}
+.play .now{animation:sweep .26s 2.35s cubic-bezier(.65,0,.35,1)}.play .now~.was~.now{animation-delay:2.500s}
+.now{transform-origin:140px 0}
+.wall{opacity:0}.play .wall{animation:wall 1.9s 1.6s cubic-bezier(.65,0,.35,1)}
+.v{transform-origin:0 116px}.play .v{animation:voice 1.5s calc(var(--i)*.07s) 2 cubic-bezier(.45,0,.55,1)}
+.ink{stroke-dasharray:1}.play .ink{animation:draw 3.2s 1.3s linear}
+.nib{offset-distance:100%;offset-rotate:0deg}.play .nib{animation:run 3.2s 1.3s linear}
+.line{stroke-dasharray:1}.play .line{animation:draw 2.4s .4s cubic-bezier(.45,0,.9,.7)}
+.play .fill{animation:in .6s 2.700s}
+.dot g{transform-origin:0 0}.play .dot g{animation:pop .4s 2.900s}
+.play .m{animation:in .25s calc(.5s + var(--i)*.24s)}
+.play .gate{animation:up .3s .15s}.gate{transform-origin:0 202px}
+.play .belt{animation:belt 5.4s linear}
+.play .ic{animation:fly .7s calc(.3s + var(--i)*.42s) cubic-bezier(.65,0,.35,1)}
+.play .share{animation:drop .6s 2.700s}
+}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes rise{from{opacity:0;transform:translateY(74px) scaleY(.6)}}
+@keyframes scan{0%{opacity:0}12%{opacity:1}88%{opacity:1;transform:translateY(155px)}100%{opacity:0;transform:translateY(155px)}}
+@keyframes fall{0%{transform:translate(var(--fx),var(--fy))}25%{transform:translate(calc(var(--fx)*.86),calc(var(--fy) - 9px)) rotate(6deg)}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}60%{opacity:1;transform:scale(1.12)}}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes in{from{opacity:0}}
+@keyframes sweep{from{opacity:0;transform:scaleX(0)}}
+@keyframes wall{0%{opacity:0}10%{opacity:1}90%{opacity:1;transform:translateX(291px)}100%{opacity:0;transform:translateX(291px)}}
+@keyframes voice{50%{transform:scaleY(.35)}}
+@keyframes run{from{offset-distance:0%}to{offset-distance:100%}}
+@keyframes belt{from{transform:translateX(-138px)}}
+@keyframes fly{from{opacity:0;transform:translate(var(--x),var(--y)) scale(1.500)}}
+@keyframes drop{from{opacity:0;transform:translateY(-46px)}}
 </style>
+<script>document.documentElement.className="js"</script>
 </head>
 <body>
 
@@ -182,29 +284,21 @@ footer a{color:var(--muted)}
   <section class="hero">
     <div>
       <h1>Tools that show their work.</h1>
-      <p class="sub">GeodeForge is a one-person studio that crafts open-source tools that do what they say, and let you check — in your browser.</p>
+      <p class="sub">GeodeForge is a one-person studio that crafts open-source, privacy-minded tools that do what they say, and let you check for yourself.</p>
     </div>
   </section>
 
   <section id="tools">
     <h2>The shelf</h2>
     <p class="sub">What's shipped, and what's on the bench.</p>
-    <div class="grid" id="shelf">
-      <noscript><a class="card" href="/geodeqr/"><h3>GeodeQR</h3>
-      <p>Free static QR codes that never expire. No server, no account, no tracking.</p>
-      <span class="go">Open →</span></a>
-      <a class="card" href="/geodepdf/"><h3>GeodePDF</h3>
-      <p>Free PDF tools that never upload your file. Redaction that removes the text —
-      and proves it&rsquo;s gone.</p>
-      <span class="go">Open →</span></a>
-      <a class="card" href="/geodecode/"><h3>GeodeCode</h3><p>Clean code and text before you paste it — strips what you list and proves it, all in your browser. Flags what else looks sensitive.</p>
-      <span class="go">Open →</span></a>
-      <a class="card" href="/geodequill/"><h3>GeodeQuill</h3><p>Teach your AI app to write in your voice, in the tone you pick. Works inside Claude, ChatGPT on plans with skills, and other AI apps.</p>
-      <span class="go">Open →</span></a>
-      <div class="card two"><h3>Taskbar System HUD</h3><p>Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server and sixteen more, with a log, MCP connectivity, and alerts.</p>
-      <div class="go"><a class="open" href="https://github.com/GeodeForge/taskbar-system-hud" aria-label="Open Taskbar System HUD">Open →</a><a class="tour" href="https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ" aria-label="Watch the tour of Taskbar System HUD">Watch the tour →</a></div></div>
-      <div class="card soon"><h3>ID Decoy</h3><p>Replaces the names on your list in what you send to AI sites, and strips hidden details like authors and photo locations from your files.</p></div></noscript>
-    </div>
+<div class="show ring" role="group" aria-roledescription="carousel" aria-label="Tools"><nav class="names" aria-label="All tools"><ul><li><a href="/geodeqr/" data-i="0"><b>GeodeQR</b><small>Makes QR codes</small><i></i></a></li><li><a href="/geodepdf/" data-i="1"><b>GeodePDF</b><small>Redacts and cleans PDFs</small><i></i></a></li><li><a href="/geodecode/" data-i="2"><b>GeodeCode</b><small>Removes secrets you list</small><i></i></a></li><li><a href="/geodequill/" data-i="3"><b>GeodeQuill</b><small>Writes in your voice</small><i></i></a></li><li><a href="https://github.com/GeodeForge/taskbar-system-hud" data-i="4"><b>Taskbar System HUD</b><small>PC meters on your taskbar</small><i></i></a><a class="key" href="https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ" aria-label="Watch the tour of Taskbar System HUD">Watch the tour →</a></li><li><button type="button" data-i="5"><b>ID Decoy <span>In the works</span></b><small>Replaces names sent to AI</small><i></i></button></li></ul></nav><div class="ctl"><button type="button" class="prev" aria-label="Previous tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button><button type="button" class="turn" data-stop="Stop turning" data-start="Start turning"><svg viewBox="0 0 16 16" aria-hidden="true"></svg> Stop turning</button><button type="button" class="next" aria-label="Next tool"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button></div><div class="stage"><ul class="cards">
+<li><article class="card"><div class="pic"><svg class="sc sc-qr" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g opacity=".16" transform="matrix(1 0 0 -1 0 362.4)"><rect x="120.8" y="20.8" width="158.4" height="158.4" rx="8" fill="#e4eaf2"/></g><g class="pl"><rect x="120.8" y="20.8" width="158.4" height="158.4" rx="8" fill="#e4eaf2"/></g><g fill="#0b1a2e"><path class="w" style="--i:0" d="M140 40h28.8v4.8h-28.8zM140 44.8h4.8v4.8h-4.8zM140 49.6h4.8v4.8h-4.8zM149.6 49.6h9.6v4.8h-9.6zM140 54.4h4.8v4.8h-4.8zM149.6 54.4h4.8v4.8h-4.8zM140 59.2h4.8v4.8h-4.8zM140 64h4.8v4.8h-4.8z"/><path class="w" style="--i:1" d="M168.8 40h4.8v4.8h-4.8zM183.2 40h4.8v4.8h-4.8zM168.8 44.8h4.8v4.8h-4.8zM183.2 44.8h4.8v4.8h-4.8zM159.2 49.6h4.8v4.8h-4.8zM168.8 49.6h4.8v4.8h-4.8zM183.2 49.6h4.8v4.8h-4.8zM154.4 54.4h9.6v4.8h-9.6zM168.8 54.4h4.8v4.8h-4.8zM178.4 54.4h4.8v4.8h-4.8zM149.6 59.2h14.4v4.8h-14.4zM168.8 59.2h4.8v4.8h-4.8zM168.8 64h4.8v4.8h-4.8zM140 68.8h28.8v4.8h-28.8zM140 78.4h9.6v4.8h-9.6zM144.8 83.2h4.8v4.8h-4.8zM144.8 88h4.8v4.8h-4.8z"/><path class="w" style="--i:2" d="M202.4 40h9.6v4.8h-9.6zM207.2 44.8h4.8v4.8h-4.8zM197.6 49.6h4.8v4.8h-4.8zM207.2 49.6h4.8v4.8h-4.8zM183.2 54.4h9.6v4.8h-9.6zM202.4 54.4h4.8v4.8h-4.8zM178.4 59.2h4.8v4.8h-4.8zM192.8 59.2h4.8v4.8h-4.8zM183.2 64h9.6v4.8h-9.6zM168.8 68.8h4.8v4.8h-4.8zM178.4 68.8h4.8v4.8h-4.8zM188 68.8h4.8v4.8h-4.8zM164 78.4h14.4v4.8h-14.4zM159.2 83.2h4.8v4.8h-4.8zM149.6 88h24v4.8h-24zM144.8 92.8h4.8v4.8h-4.8zM154.4 92.8h14.4v4.8h-14.4zM149.6 97.6h14.4v4.8h-14.4zM140 102.4h9.6v4.8h-9.6zM140 107.2h4.8v4.8h-4.8zM140 112h4.8v4.8h-4.8zM140 116.8h4.8v4.8h-4.8z"/><path class="w" style="--i:3" d="M226.4 40h24v4.8h-24zM216.8 44.8h4.8v4.8h-4.8zM226.4 44.8h4.8v4.8h-4.8zM216.8 49.6h4.8v4.8h-4.8zM226.4 49.6h4.8v4.8h-4.8zM236 49.6h4.8v4.8h-4.8zM207.2 54.4h4.8v4.8h-4.8zM216.8 54.4h4.8v4.8h-4.8zM226.4 54.4h4.8v4.8h-4.8zM202.4 59.2h4.8v4.8h-4.8zM216.8 59.2h4.8v4.8h-4.8zM226.4 59.2h4.8v4.8h-4.8zM202.4 64h9.6v4.8h-9.6zM197.6 68.8h4.8v4.8h-4.8zM207.2 68.8h4.8v4.8h-4.8zM216.8 68.8h4.8v4.8h-4.8zM188 73.6h4.8v4.8h-4.8zM212 73.6h4.8v4.8h-4.8zM183.2 78.4h4.8v4.8h-4.8zM197.6 78.4h14.4v4.8h-14.4zM183.2 83.2h14.4v4.8h-14.4zM178.4 88h4.8v4.8h-4.8zM188 88h4.8v4.8h-4.8zM197.6 88h4.8v4.8h-4.8zM183.2 92.8h4.8v4.8h-4.8zM168.8 97.6h9.6v4.8h-9.6zM183.2 97.6h4.8v4.8h-4.8zM173.6 102.4h9.6v4.8h-9.6zM154.4 107.2h4.8v4.8h-4.8zM164 107.2h19.2v4.8h-19.2zM149.6 112h9.6v4.8h-9.6zM164 112h4.8v4.8h-4.8zM164 116.8h9.6v4.8h-9.6zM140 126.4h24v4.8h-24zM140 131.2h4.8v4.8h-4.8zM140 136h4.8v4.8h-4.8zM149.6 136h4.8v4.8h-4.8zM140 140.8h4.8v4.8h-4.8zM140 145.6h4.8v4.8h-4.8z"/><path class="w" style="--i:4" d="M250.4 40h9.6v4.8h-9.6zM255.2 44.8h4.8v4.8h-4.8zM240.8 49.6h9.6v4.8h-9.6zM255.2 49.6h4.8v4.8h-4.8zM236 54.4h14.4v4.8h-14.4zM255.2 54.4h4.8v4.8h-4.8zM236 59.2h14.4v4.8h-14.4zM226.4 64h4.8v4.8h-4.8zM226.4 68.8h19.2v4.8h-19.2zM212 78.4h9.6v4.8h-9.6zM207.2 83.2h9.6v4.8h-9.6zM202.4 88h4.8v4.8h-4.8zM212 88h14.4v4.8h-14.4zM207.2 92.8h14.4v4.8h-14.4zM192.8 97.6h9.6v4.8h-9.6zM192.8 102.4h4.8v4.8h-4.8zM202.4 102.4h4.8v4.8h-4.8zM202.4 107.2h4.8v4.8h-4.8zM178.4 112h19.2v4.8h-19.2zM178.4 116.8h4.8v4.8h-4.8zM188 116.8h9.6v4.8h-9.6zM178.4 121.6h14.4v4.8h-14.4zM164 126.4h9.6v4.8h-9.6zM178.4 126.4h9.6v4.8h-9.6zM168.8 131.2h4.8v4.8h-4.8zM178.4 131.2h4.8v4.8h-4.8zM154.4 136h9.6v4.8h-9.6zM168.8 136h4.8v4.8h-4.8zM149.6 140.8h14.4v4.8h-14.4zM168.8 140.8h4.8v4.8h-4.8zM149.6 145.6h14.4v4.8h-14.4zM140 150.4h4.8v4.8h-4.8zM140 155.2h19.2v4.8h-19.2z"/><path class="w" style="--i:5" d="M255.2 59.2h4.8v4.8h-4.8zM255.2 64h4.8v4.8h-4.8zM245.6 68.8h14.4v4.8h-14.4zM236 78.4h9.6v4.8h-9.6zM231.2 83.2h24v4.8h-24zM226.4 88h19.2v4.8h-19.2zM250.4 88h4.8v4.8h-4.8zM221.6 92.8h14.4v4.8h-14.4zM240.8 92.8h4.8v4.8h-4.8zM216.8 97.6h4.8v4.8h-4.8zM226.4 97.6h9.6v4.8h-9.6zM212 102.4h9.6v4.8h-9.6zM231.2 102.4h4.8v4.8h-4.8zM207.2 107.2h9.6v4.8h-9.6zM221.6 107.2h4.8v4.8h-4.8zM231.2 107.2h4.8v4.8h-4.8zM212 112h4.8v4.8h-4.8zM221.6 112h4.8v4.8h-4.8zM197.6 116.8h28.8v4.8h-28.8zM192.8 121.6h4.8v4.8h-4.8zM202.4 121.6h4.8v4.8h-4.8zM216.8 121.6h4.8v4.8h-4.8zM188 126.4h9.6v4.8h-9.6zM202.4 126.4h4.8v4.8h-4.8zM207.2 131.2h4.8v4.8h-4.8zM183.2 136h4.8v4.8h-4.8zM197.6 136h9.6v4.8h-9.6zM192.8 140.8h4.8v4.8h-4.8zM168.8 145.6h4.8v4.8h-4.8zM188 145.6h4.8v4.8h-4.8zM168.8 150.4h4.8v4.8h-4.8zM178.4 150.4h9.6v4.8h-9.6zM159.2 155.2h14.4v4.8h-14.4zM178.4 155.2h4.8v4.8h-4.8z"/><path class="w" style="--i:6" d="M255.2 88h4.8v4.8h-4.8zM255.2 92.8h4.8v4.8h-4.8zM255.2 97.6h4.8v4.8h-4.8zM250.4 102.4h4.8v4.8h-4.8zM236 107.2h9.6v4.8h-9.6zM250.4 107.2h9.6v4.8h-9.6zM231.2 112h4.8v4.8h-4.8zM240.8 112h9.6v4.8h-9.6zM226.4 116.8h14.4v4.8h-14.4zM245.6 116.8h4.8v4.8h-4.8zM236 121.6h4.8v4.8h-4.8zM216.8 126.4h4.8v4.8h-4.8zM226.4 126.4h4.8v4.8h-4.8zM236 126.4h4.8v4.8h-4.8zM212 131.2h9.6v4.8h-9.6zM212 136h19.2v4.8h-19.2zM202.4 140.8h24v4.8h-24zM202.4 145.6h9.6v4.8h-9.6zM192.8 150.4h4.8v4.8h-4.8zM207.2 150.4h4.8v4.8h-4.8zM188 155.2h14.4v4.8h-14.4z"/><path class="w" style="--i:7" d="M255.2 112h4.8v4.8h-4.8zM255.2 126.4h4.8v4.8h-4.8zM236 131.2h4.8v4.8h-4.8zM250.4 131.2h4.8v4.8h-4.8zM231.2 136h9.6v4.8h-9.6zM245.6 136h9.6v4.8h-9.6zM226.4 140.8h4.8v4.8h-4.8zM250.4 140.8h4.8v4.8h-4.8zM240.8 145.6h9.6v4.8h-9.6zM216.8 150.4h24v4.8h-24zM216.8 155.2h14.4v4.8h-14.4z"/><path class="w" style="--i:8" d="M255.2 140.8h4.8v4.8h-4.8zM255.2 145.6h4.8v4.8h-4.8zM255.2 150.4h4.8v4.8h-4.8zM240.8 155.2h4.8v4.8h-4.8zM255.2 155.2h4.8v4.8h-4.8z"/></g><rect class="scan" x="120.8" y="20.8" width="158.4" height="3" fill="#33b7f3"/></svg></div><div class="txt"><div class="top"><img src="assets/geode-white-fill-mark.svg" alt="" width="34" height="34"/><h3>GeodeQR</h3><span class="status live">Live</span></div><p>Free static QR codes that never expire. No server, no account, no tracking.</p><div class="go"><a class="open" href="/geodeqr/" aria-label="Open GeodeQR">Open →</a></div></div></article></li>
+<li><article class="card"><div class="pic"><svg class="sc sc-pdf" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="rotate(-4 200 120)"><rect x="132" y="22" width="136" height="172" rx="7" fill="#0b1626" opacity=".7" transform="translate(7 7)"/><path d="M139 22h103l26 26v139a7 7 0 0 1-7 7H139a7 7 0 0 1-7-7V29a7 7 0 0 1 7-7z" fill="#dfe6ef"/><path d="M242 22v19a7 7 0 0 0 7 7h19z" fill="#aebccd"/><rect x="150" y="34" width="54" height="8" rx="4" fill="#45215f"/><rect x="150" y="52" width="60" height="6" rx="3" fill="#8ba0b9"/><rect x="150" y="71" width="88" height="6" rx="3" fill="#8ba0b9"/><rect x="150" y="86" width="48" height="14" rx="2" fill="none" stroke="#ff5d51" stroke-width="1.3" stroke-dasharray="3 3"/><rect x="150" y="109" width="96" height="6" rx="3" fill="#8ba0b9"/><rect x="150" y="128" width="70" height="6" rx="3" fill="#8ba0b9"/><rect x="150" y="143" width="100" height="14" rx="2" fill="none" stroke="#ff5d51" stroke-width="1.3" stroke-dasharray="3 3"/><rect x="150" y="166" width="52" height="6" rx="3" fill="#8ba0b9"/></g><g transform="translate(272 206) rotate(-7)"><g class="fall f1"><rect width="48" height="14" rx="2" fill="#101c2c" stroke="#ff5d51" stroke-width="1"/><path d="M6 7h36" stroke="#ff5d51" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 5"/></g></g><g transform="translate(54 203) rotate(5)"><g class="fall f2"><rect width="100" height="14" rx="2" fill="#101c2c" stroke="#ff5d51" stroke-width="1"/><path d="M6 7h88" stroke="#ff5d51" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 5"/></g></g><g transform="translate(286 62)"><g class="ok"><circle r="17" fill="#0b2b2a" stroke="#27bd81" stroke-width="2.4"/><path class="tick" pathLength="1" d="M-7 .5l5 5.5 9.500-11" fill="none" stroke="#27bd81" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></g></g></svg></div><div class="txt"><div class="top"><img src="assets/geodepdf-logo.svg" alt="" width="34" height="34"/><h3>GeodePDF</h3><span class="status live">Live</span></div><p>Free PDF tools that never upload your file. Redaction that removes the text — and proves it's gone. A cleaner for the hidden data your PDFs carry, and more.</p><div class="go"><a class="open" href="/geodepdf/" aria-label="Open GeodePDF">Open →</a></div></div></article></li>
+<li><article class="card"><div class="pic"><svg class="sc sc-code" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="52" y="34" width="296" height="164" rx="13" fill="#0a1a2c" stroke="#31b3f1" stroke-width="1.6"/><path d="M52 60h296" stroke="#24476a"/><g fill="#2f4762"><circle cx="69" cy="47" r="4"/><circle cx="82" cy="47" r="4"/><circle cx="95" cy="47" r="4"/></g><g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="14" class="rows"><text x="72" y="84" fill="#8799b1"># config</text><text x="72" y="112"><tspan fill="#7bd5f3">mail</tspan><tspan fill="#8799b1"> = </tspan></text><text class="was" x="144" y="112" fill="#ff5d51">jane@example.com</text><g class="now"><rect x="140" y="98" width="196" height="20" fill="#0a1a2c"/><rect x="140" y="99" width="92.5" height="18" rx="4" fill="#164145"/><text x="144" y="112" fill="#8fdec2">GEODE_ST_1</text></g><text x="72" y="140"><tspan fill="#7bd5f3">key</tspan><tspan fill="#8799b1"> = </tspan></text><text class="was" x="144" y="140" fill="#ff5d51">sk_live_4f8…36</text><g class="now"><rect x="140" y="126" width="196" height="20" fill="#0a1a2c"/><rect x="140" y="127" width="92.5" height="18" rx="4" fill="#164145"/><text x="144" y="140" fill="#8fdec2">GEODE_KY_1</text></g><text x="72" y="168"><tspan fill="#7bd5f3">retry</tspan><tspan fill="#8799b1"> = </tspan><tspan fill="#d3dbe6">3</tspan></text></g><rect class="wall" x="52" y="26" width="5" height="180" rx="2.500" fill="#88deff"/></svg></div><div class="txt"><div class="top"><img src="assets/geodecode-icon.webp" alt="" width="34" height="34"/><h3>GeodeCode</h3><span class="status live">Live</span></div><p>Clean code and text before you paste it — strips what you list and proves it, all in your browser. Flags what else looks sensitive.</p><div class="go"><a class="open" href="/geodecode/" aria-label="Open GeodeCode">Open →</a></div></div></article></li>
+<li><article class="card"><div class="pic"><svg class="sc sc-quill" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="v" style="--i:0" x="58" y="107" width="4.600" height="18" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:1" x="65" y="99" width="4.600" height="34" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:2" x="72" y="87" width="4.600" height="58" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:3" x="79" y="96" width="4.600" height="40" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:4" x="86" y="79" width="4.600" height="74" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:5" x="93" y="68" width="4.600" height="96" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:6" x="100" y="85" width="4.600" height="62" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:7" x="107" y="74" width="4.600" height="84" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:8" x="114" y="92" width="4.600" height="48" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:9" x="121" y="83" width="4.600" height="66" rx="2.300" fill="#2d79c7"/><rect class="v" style="--i:10" x="128" y="101" width="4.600" height="30" rx="2.300" fill="#57adf1"/><rect class="v" style="--i:11" x="135" y="94" width="4.600" height="44" rx="2.300" fill="#57adf1"/><rect class="v" style="--i:12" x="142" y="106" width="4.600" height="20" rx="2.300" fill="#57adf1"/><path d="M156 146h180" stroke="#24476a" stroke-width="1.500"/><path class="ink" pathLength="1" d="M160 132Q157.9 130.5 157.6 128.6Q157.2 126.6 157.9 123.8Q158.5 121.1 160.2 118.4Q161.8 115.7 164.2 113.7Q166.6 111.7 169.3 111Q172.1 110.3 174.5 111Q177 111.7 178.8 113.7Q180.6 115.7 181.5 118.4Q182.3 121.1 182.1 123.8Q181.9 126.6 181 128.6Q180 130.5 178.8 131.3Q177.5 132 176.5 131.3Q175.4 130.5 175.1 128.6Q174.7 126.6 175.4 123.8Q176 121.1 177.7 118.4Q179.3 115.7 181.7 113.7Q184.1 111.7 186.8 111Q189.6 110.3 192 111Q194.5 111.7 196.3 113.7Q198.1 115.7 199 118.4Q199.8 121.1 199.6 123.8Q199.4 126.6 198.5 128.6Q197.5 130.5 196.3 131.3Q195 132 194.1 130.3Q193.2 128.7 193.3 124.2Q193.3 119.7 194.5 113.5Q195.6 107.4 197.8 101.2Q199.9 95 202.7 90.5Q205.5 86 208.4 84.4Q211.2 82.7 213.6 84.4Q215.9 86 217.4 90.5Q218.8 95 219.1 101.2Q219.4 107.3 218.7 113.5Q217.9 119.7 216.6 124.2Q215.3 128.7 213.9 130.3Q212.5 132 211.5 131.3Q210.4 130.5 210.1 128.6Q209.7 126.6 210.4 123.8Q211 121.1 212.7 118.4Q214.3 115.7 216.7 113.7Q219.1 111.7 221.8 111Q224.6 110.3 227 111Q229.5 111.7 231.3 113.7Q233.1 115.7 234 118.4Q234.8 121.1 234.6 123.8Q234.4 126.6 233.5 128.6Q232.5 130.5 231.3 131.3Q230 132 229 131.3Q227.9 130.5 227.6 128.6Q227.2 126.6 227.9 123.8Q228.5 121.1 230.2 118.4Q231.8 115.7 234.2 113.7Q236.6 111.7 239.3 111Q242.1 110.3 244.5 111Q247 111.7 248.8 113.7Q250.6 115.7 251.5 118.4Q252.3 121.1 252.1 123.8Q251.9 126.6 251 128.6Q250 130.5 248.8 131.3Q247.5 132 246.6 130.3Q245.7 128.7 245.8 124.2Q245.8 119.7 247 113.5Q248.1 107.4 250.3 101.2Q252.4 95 255.2 90.5Q258 86 260.9 84.4Q263.7 82.7 266.1 84.4Q268.4 86 269.9 90.5Q271.3 95 271.6 101.2Q271.9 107.3 271.2 113.5Q270.4 119.7 269.1 124.2Q267.8 128.7 266.4 130.3Q265 132 264.1 130.3Q263.2 128.7 263.3 124.2Q263.3 119.7 264.5 113.5Q265.6 107.4 267.8 101.2Q269.9 95 272.7 90.5Q275.5 86 278.4 84.4Q281.2 82.7 283.6 84.4Q285.9 86 287.4 90.5Q288.8 95 289.1 101.2Q289.4 107.3 288.7 113.5Q287.9 119.7 286.6 124.2Q285.3 128.7 283.9 130.3Q282.5 132 281.5 131.3Q280.4 130.5 280.1 128.6Q279.7 126.6 280.4 123.8Q281 121.1 282.7 118.4Q284.3 115.7 286.7 113.7Q289.1 111.7 291.8 111Q294.6 110.3 297 111Q299.5 111.7 301.3 113.7Q303.1 115.7 304 118.4Q304.8 121.1 304.6 123.8Q304.4 126.6 303.5 128.6Q302.5 130.5 301.3 131.3Q300 132 299 131.3Q297.9 130.5 297.6 128.6Q297.2 126.6 297.9 123.8Q298.5 121.1 300.2 118.4Q301.8 115.7 304.2 113.7Q306.6 111.7 309.3 111Q312.1 110.3 314.5 111Q317 111.7 318.8 113.7Q320.6 115.7 321.5 118.4Q322.3 121.1 322.1 123.8Q321.9 126.6 321 128.6Q320 130.5 318.8 131.3" fill="none" stroke="#e8bd6c" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/><g class="nib" style="offset-path:path('M160 132Q157.9 130.5 157.6 128.6Q157.2 126.6 157.9 123.8Q158.5 121.1 160.2 118.4Q161.8 115.7 164.2 113.7Q166.6 111.7 169.3 111Q172.1 110.3 174.5 111Q177 111.7 178.8 113.7Q180.6 115.7 181.5 118.4Q182.3 121.1 182.1 123.8Q181.9 126.6 181 128.6Q180 130.5 178.8 131.3Q177.5 132 176.5 131.3Q175.4 130.5 175.1 128.6Q174.7 126.6 175.4 123.8Q176 121.1 177.7 118.4Q179.3 115.7 181.7 113.7Q184.1 111.7 186.8 111Q189.6 110.3 192 111Q194.5 111.7 196.3 113.7Q198.1 115.7 199 118.4Q199.8 121.1 199.6 123.8Q199.4 126.6 198.5 128.6Q197.5 130.5 196.3 131.3Q195 132 194.1 130.3Q193.2 128.7 193.3 124.2Q193.3 119.7 194.5 113.5Q195.6 107.4 197.8 101.2Q199.9 95 202.7 90.5Q205.5 86 208.4 84.4Q211.2 82.7 213.6 84.4Q215.9 86 217.4 90.5Q218.8 95 219.1 101.2Q219.4 107.3 218.7 113.5Q217.9 119.7 216.6 124.2Q215.3 128.7 213.9 130.3Q212.5 132 211.5 131.3Q210.4 130.5 210.1 128.6Q209.7 126.6 210.4 123.8Q211 121.1 212.7 118.4Q214.3 115.7 216.7 113.7Q219.1 111.7 221.8 111Q224.6 110.3 227 111Q229.5 111.7 231.3 113.7Q233.1 115.7 234 118.4Q234.8 121.1 234.6 123.8Q234.4 126.6 233.5 128.6Q232.5 130.5 231.3 131.3Q230 132 229 131.3Q227.9 130.5 227.6 128.6Q227.2 126.6 227.9 123.8Q228.5 121.1 230.2 118.4Q231.8 115.7 234.2 113.7Q236.6 111.7 239.3 111Q242.1 110.3 244.5 111Q247 111.7 248.8 113.7Q250.6 115.7 251.5 118.4Q252.3 121.1 252.1 123.8Q251.9 126.6 251 128.6Q250 130.5 248.8 131.3Q247.5 132 246.6 130.3Q245.7 128.7 245.8 124.2Q245.8 119.7 247 113.5Q248.1 107.4 250.3 101.2Q252.4 95 255.2 90.5Q258 86 260.9 84.4Q263.7 82.7 266.1 84.4Q268.4 86 269.9 90.5Q271.3 95 271.6 101.2Q271.9 107.3 271.2 113.5Q270.4 119.7 269.1 124.2Q267.8 128.7 266.4 130.3Q265 132 264.1 130.3Q263.2 128.7 263.3 124.2Q263.3 119.7 264.5 113.5Q265.6 107.4 267.8 101.2Q269.9 95 272.7 90.5Q275.5 86 278.4 84.4Q281.2 82.7 283.6 84.4Q285.9 86 287.4 90.5Q288.8 95 289.1 101.2Q289.4 107.3 288.7 113.5Q287.9 119.7 286.6 124.2Q285.3 128.7 283.9 130.3Q282.5 132 281.5 131.3Q280.4 130.5 280.1 128.6Q279.7 126.6 280.4 123.8Q281 121.1 282.7 118.4Q284.3 115.7 286.7 113.7Q289.1 111.7 291.8 111Q294.6 110.3 297 111Q299.5 111.7 301.3 113.7Q303.1 115.7 304 118.4Q304.8 121.1 304.6 123.8Q304.4 126.6 303.5 128.6Q302.5 130.5 301.3 131.3Q300 132 299 131.3Q297.9 130.5 297.6 128.6Q297.2 126.6 297.9 123.8Q298.5 121.1 300.2 118.4Q301.8 115.7 304.2 113.7Q306.6 111.7 309.3 111Q312.1 110.3 314.5 111Q317 111.7 318.8 113.7Q320.6 115.7 321.5 118.4Q322.3 121.1 322.1 123.8Q321.9 126.6 321 128.6Q320 130.5 318.8 131.3')"><g transform="rotate(28) scale(1.250)"><path d="M0 0L-9-15Q-10.500-19-8-22.500L-4-32H4L8-22.500Q10.500-19 9-15Z" fill="#e2b057"/><path d="M-4-32H4L5.300-29H-5.300Z" fill="#c8923a"/><path d="M0-1V-14" stroke="#0a1626" stroke-width="1.600"/><circle cy="-17" r="2.400" fill="#0a1626"/></g></g></svg></div><div class="txt"><div class="top"><img src="assets/geodequill-icon.svg" alt="" width="34" height="34"/><h3>GeodeQuill</h3><span class="status live">Live</span></div><p>Teach your AI app to write in your voice, in the tone you pick. Works inside Claude, ChatGPT on plans with skills, and other AI apps.</p><div class="go"><a class="open" href="/geodequill/" aria-label="Open GeodeQuill">Open →</a></div></div></article></li>
+<li><article class="card"><div class="pic"><svg class="sc sc-hud" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="58" y="26" width="284" height="130" rx="13" fill="#0a1a2c" stroke="#31b3f1" stroke-width="1.600"/><path d="M74 60h252M74 90h252M74 120h252" stroke="#16324f"/><path class="fill" d="M78 128L98 118L116 123L136 104L154 110L174 84L190 92L212 52L230 74L250 68L272 92L294 82L322 98V142H78Z" fill="#103242" opacity=".8"/><path d="M78 128L98 118L116 123L136 104L154 110L174 84L190 92L212 52L230 74L250 68L272 92L294 82L322 98" fill="none" stroke="#1e5d78" stroke-width="2.500" opacity=".6"/><path class="line" pathLength="1" d="M78 128L98 118L116 123L136 104L154 110L174 84L190 92L212 52L230 74L250 68L272 92L294 82L322 98" fill="none" stroke="#88deff" stroke-width="3.400" stroke-linejoin="round" stroke-linecap="round"/><g class="dot" transform="translate(212 52)"><g><circle r="13" fill="#ff5d51" opacity=".22"/><circle r="5.500" fill="#ff5d51"/></g></g><rect x="54" y="176" width="292" height="37" rx="7" fill="#14202f" stroke="#2f4762"/><text x="64" y="199" fill="#d3dbe6" font-size="11" font-weight="600" font-family="system-ui,Segoe UI,Arial,sans-serif">CPU</text><rect x="92" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:0" x="92" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="98.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:1" x="98.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="105" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:2" x="105" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="111.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:3" x="111.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="118" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><text x="133" y="199" fill="#d3dbe6" font-size="11" font-weight="600" font-family="system-ui,Segoe UI,Arial,sans-serif">RAM</text><rect x="161" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:2" x="161" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="167.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:3" x="167.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="174" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:4" x="174" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="180.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect x="187" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><text x="202" y="199" fill="#d3dbe6" font-size="11" font-weight="600" font-family="system-ui,Segoe UI,Arial,sans-serif">GPU</text><rect x="230" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:4" x="230" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="236.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:5" x="236.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="243" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:6" x="243" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="249.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:7" x="249.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="256" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:8" x="256" y="188" width="4.800" height="13" rx="1.200" fill="#ff5d51"/><text x="271" y="199" fill="#d3dbe6" font-size="11" font-weight="600" font-family="system-ui,Segoe UI,Arial,sans-serif">NET</text><rect x="299" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:6" x="299" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="305.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect class="m" style="--i:7" x="305.5" y="188" width="4.800" height="13" rx="1.200" fill="#57adf1"/><rect x="312" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect x="318.5" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/><rect x="325" y="188" width="4.800" height="13" rx="1.200" fill="#1b3a5c"/></svg></div><div class="txt"><div class="top"><img src="assets/hud-icon.svg" alt="" width="34" height="34"/><h3>Taskbar System HUD</h3><span class="status live">Live</span></div><p>Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server and sixteen more, with a log, MCP connectivity, and alerts.</p><div class="go"><a class="open" href="https://github.com/GeodeForge/taskbar-system-hud" aria-label="Open Taskbar System HUD">Open →</a><a class="tour" href="https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ" aria-label="Watch the tour of Taskbar System HUD">Watch the tour →</a></div></div></article></li>
+<li><article class="card soon"><div class="pic"><svg class="sc sc-decoy" viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><clipPath id="dcA"><path d="M0 0h200v240H0z"/></clipPath><clipPath id="dcB"><path d="M200 0h200v240H200z"/></clipPath><g clip-path="url(#dcA)"><g class="belt"><rect x="-20" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M-20 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="26" y="58" width="36" height="28" rx="5" fill="#d8453f"/><path d="M34 72h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="72" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M72 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="118" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M118 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="164" y="58" width="36" height="28" rx="5" fill="#d8453f"/><path d="M172 72h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="210" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M210 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="256" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M256 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="302" y="58" width="36" height="28" rx="5" fill="#d8453f"/><path d="M310 72h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="4" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M4 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="50" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M50 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="96" y="100" width="36" height="28" rx="5" fill="#d8453f"/><path d="M104 114h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="142" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M142 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="188" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M188 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="234" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M234 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="280" y="100" width="36" height="28" rx="5" fill="#d8453f"/><path d="M288 114h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="326" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M326 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="8" y="142" width="36" height="28" rx="5" fill="#d8453f"/><path d="M16 156h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="54" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M54 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="100" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M100 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="146" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M146 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="192" y="142" width="36" height="28" rx="5" fill="#d8453f"/><path d="M200 156h20" stroke="#ffd9d5" stroke-width="4" stroke-linecap="round"/><rect x="238" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M238 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="284" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M284 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="330" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M330 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/></g></g><g clip-path="url(#dcB)"><g class="belt"><rect x="-20" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M-20 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="26" y="58" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M34 72h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="72" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M72 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="118" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M118 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="164" y="58" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M172 72h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="210" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M210 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="256" y="58" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M256 63a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="302" y="58" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M310 72h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="4" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M4 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="50" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M50 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="96" y="100" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M104 114h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="142" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M142 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="188" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M188 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="234" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M234 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="280" y="100" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M288 114h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="326" y="100" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M326 105a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="8" y="142" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M16 156h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="54" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M54 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="100" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M100 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="146" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M146 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="192" y="142" width="36" height="28" rx="5" fill="#0d3b3c" stroke="#27bd81" stroke-width="1.800" stroke-dasharray="4 3"/><path d="M200 156h20" stroke="#8fdec2" stroke-width="4" stroke-linecap="round"/><rect x="238" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M238 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="284" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M284 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/><rect x="330" y="142" width="36" height="28" rx="5" fill="#1d4f86"/><path d="M330 147a5 5 0 0 1 5-5h26a5 5 0 0 1 5 5z" fill="#57adf1"/></g></g><g class="gate"><rect x="188" y="34" width="24" height="168" rx="6" fill="#33b7f3" opacity=".2"/><rect x="188" y="34" width="24" height="168" rx="6" fill="none" stroke="#7bd5f3" stroke-width="1.800"/><path d="M200 40v156" stroke="#d6f3ff" stroke-width="1.500" opacity=".7"/></g></svg></div><div class="txt"><div class="top"><img src="assets/iddecoy-icon.svg" alt="" width="34" height="34"/><h3>ID Decoy</h3><span class="status soon">In the works</span></div><p>Replaces the names on your list in what you send to AI sites, and strips hidden details like authors and photo locations from your files.</p></div></article></li>
+</ul></div><p class="vh say" aria-live="polite"></p></div>
   </section>
 
   <section id="method" class="method">
@@ -215,7 +309,7 @@ footer a{color:var(--muted)}
     browser tools — GeodeQR, GeodePDF, GeodeCode — and nothing leaves your device.
     GeodeQuill works inside your AI app instead, so what you write there goes to that
     app's maker, never to us. Taskbar System HUD is a small Windows program. It makes no
-    network connections unless you turn on its top speed line, list another computer or share its meters.</p>
+    network connections unless you turn on its top speed line, list another computer, share its meters or let it check for new versions (on at first in the Microsoft Store copy).</p>
     <p><a href="https://github.com/GeodeForge" rel="noopener">The whole source is on
     GitHub. Read it. Fork it. Run it offline.</a></p>
     <p>Found a bug, or a claim that doesn't hold up? Tell us — an example helps enormously,
@@ -243,86 +337,125 @@ footer a{color:var(--muted)}
 </div>
 
 <script>
-const TOOLS = [
-  { name: 'GeodeQR',
-    pitch: 'Free static QR codes that never expire. No server, no account, no tracking.',
-    href: '/geodeqr/', status: 'live', icon: 'assets/geode-white-fill-mark.svg' },
-  { name: 'GeodePDF',
-    pitch: 'Free PDF tools that never upload your file. Redaction that removes the text — ' +
-           'and proves it\'s gone.',
-    href: '/geodepdf/', status: 'live', icon: 'assets/geodepdf-logo.svg' },
-  { name: 'GeodeCode',
-    pitch: 'Clean code and text before you paste it — strips what you list and proves it, ' +
-           'all in your browser. Flags what else looks sensitive.',
-    href: '/geodecode/', status: 'live', icon: 'assets/geodecode-icon.webp' },
-  { name: 'GeodeQuill',
-    pitch: 'Teach your AI app to write in your voice, in the tone you pick. ' +
-           'Works inside Claude, ChatGPT on plans with skills, and other AI apps.',
-    href: '/geodequill/', status: 'live', icon: 'assets/geodequill-icon.svg' },
-  { name: 'Taskbar System HUD',
-    pitch: 'Live CPU, RAM, GPU and network meters on your Windows 11 taskbar for your PC or Linux server ' +
-           'and sixteen more, with a log, MCP connectivity, and alerts.',
-    href: 'https://github.com/GeodeForge/taskbar-system-hud', tour: 'https://claude.ai/artifact/BRixzVouh7mbTPVRzq1RNJ',
-    status: 'live', icon: 'assets/hud-icon.svg' },
-  { name: 'ID Decoy',
-    pitch: 'Replaces the names on your list in what you send to AI sites, and strips ' +
-           'hidden details like authors and photo locations from your files.',
-    href: '', status: 'soon', icon: 'assets/iddecoy-icon.svg' }
-];
-
 (function () {
-  var shelf = document.getElementById('shelf');
-  TOOLS.forEach(function (t) {
-    var live = t.status === 'live';
-    var card = document.createElement(live && !t.tour ? 'a' : 'div');
-    card.className = 'card' + (live ? '' : ' soon') + (t.tour ? ' two' : '');
-    if (live && !t.tour) card.href = t.href;
-
-    var top = document.createElement('div');
-    top.className = 'top';
-    if (t.icon) {
-      var img = document.createElement('img');
-      img.src = t.icon; img.alt = ''; img.width = 34; img.height = 34;
-      top.appendChild(img);
-    } else {
-      var slot = document.createElement('span');
-      slot.className = 'slot';
-      top.appendChild(slot);
-    }
-    var pill = document.createElement('span');
-    pill.className = 'status ' + t.status;
-    pill.textContent = live ? 'Live' : 'In the works';
-    top.appendChild(pill);
-    card.appendChild(top);
-
-    var h = document.createElement('h3');
-    h.textContent = t.name || 'Coming soon';
-    card.appendChild(h);
-
-    if (t.pitch) {
-      var p = document.createElement('p');
-      p.textContent = t.pitch;
-      card.appendChild(p);
-    }
-    if (t.tour) {
-      var row = document.createElement('div');
-      row.className = 'go';
-      [['open', t.href, 'Open →', 'Open ' + t.name], ['tour', t.tour, 'Watch the tour →', 'Watch the tour of ' + t.name]].forEach(function (l) {
-        var a = document.createElement('a');
-        a.className = l[0]; a.href = l[1]; a.textContent = l[2]; a.setAttribute('aria-label', l[3]);
-        row.appendChild(a);
-      });
-      card.appendChild(row);
-    } else if (live) {
-      var go = document.createElement('span');
-      go.className = 'go';
-      go.textContent = 'Open →';
-      card.appendChild(go);
-    }
-    shelf.appendChild(card);
-  });
+var root = document.querySelector('.show'); if (!root) return;
+var ring = root.classList.contains('ring'), stage = root.querySelector('.stage'), items = [].slice.call(stage.querySelectorAll('li'));
+var cards = items.map(function (li) { return li.firstElementChild; }), n = cards.length;
+var names = [].slice.call(root.querySelectorAll('.names [data-i]')), turn = root.querySelector('.turn'), say = root.querySelector('.say');
+var STAY = 8000, REST = 20000, calm = matchMedia('(prefers-reduced-motion: reduce)');
+var now = -1, pos = 0, raf = 0, stopped = false, shown = 0, seen = false, over = false, inside = false, wait = 0, clock = 0, left = STAY, began = 0;
+root.style.setProperty('--stay', STAY + 'ms');
+function place() {
+if (!ring) return;
+var w = stage.clientWidth, small = w < 600, rx = small ? w * .62 : Math.min(w * .5, 430);
+items.forEach(function (li, i) {
+var a = ((i - pos) % n + n) % n; if (a > n / 2) a -= n;
+var t = a / n * 2 * Math.PI, c = Math.cos(t), k = (1 - c) / 2, s = 1 / (1 + k * .72);
+li.style.transform = 'translate3d(' + (Math.sin(t) * rx * s).toFixed(1) + 'px,' + (-k * 34).toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ') perspective(1300px) rotateY(' + (-Math.sin(t) * 24).toFixed(1) + 'deg)';
+li.style.zIndex = Math.round(100 * c) + 100;
+cards[i].style.setProperty('--d', Math.min(.86, k * 1.9).toFixed(2));
+});
+}
+function fit() {
+if (!ring) return;
+stage.classList.add('fit');
+var h = Math.max.apply(0, cards.map(function (c) { return c.offsetHeight; }));
+stage.classList.remove('fit');
+root.style.setProperty('--h', Math.max(h, 380) + 'px');
+}
+function ease(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(2 - 2 * x, 3) / 2; }
+function show(i) {
+cards.forEach(function (c, k) { c.classList.toggle('on', k === i); if (ring) items[k].inert = k !== i; if (k !== i) c.classList.remove('play'); });
+names.forEach(function (b, k) { if (k === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+}
+function play(i) { if (!calm.matches && seen) cards[i].classList.add('play'); }
+function go(i, byHand) {
+i = (i % n + n) % n;
+if (byHand && say && i !== now) say.textContent = cards[i].querySelector('h3').textContent + ', ' + (i + 1) + ' of ' + n;
+if (i === now && Math.abs(pos - i) < .001) return;
+now = i; show(i); left = STAY; began = 0; arm();
+cancelAnimationFrame(raf);
+var from = pos, way = ((i - from) % n + n) % n; if (way > n / 2) way -= n;
+if (!ring || calm.matches) { pos = i; place(); play(i); return; }
+var time = 930 + Math.max(0, Math.abs(way) - 1) * 220, t0 = 0;
+raf = requestAnimationFrame(function step(t) {
+t0 = t0 || t; var x = Math.min(1, (t - t0) / time);
+pos = from + way * ease(x); place();
+if (x > .55) play(i);
+if (x < 1) raf = requestAnimationFrame(step); else { pos = i; place(); }
+});
+}
+function held() { return over || inside || !!wait || !seen || document.hidden || !!document.getElementById('splash'); }
+function arm() {
+clearTimeout(clock);
+var auto = !stopped && !calm.matches, h = held();
+root.classList.toggle('auto', auto); root.classList.toggle('held', h); root.classList.toggle('calm', calm.matches);
+if (began) { left = Math.max(400, left - (Date.now() - began)); began = 0; }
+if (!auto || h) return;
+began = Date.now();
+clock = setTimeout(function () { began = 0; if (++shown >= 2 * n) { stop(true); return; } go(now + 1); }, left);
+}
+function stop(s) { stopped = s; shown = 0; turn.lastChild.textContent = s ? turn.dataset.start : turn.dataset.stop; turn.firstElementChild.innerHTML = s ? '<path d="M4 2l9 6-9 6z"/>' : '<path d="M5 2v12M11 2v12"/>'; arm(); }
+function chosen() { shown = 0; clearTimeout(wait); wait = setTimeout(function () { wait = 0; arm(); }, REST); arm(); }
+turn.addEventListener('click', function () { over = inside = false; clearTimeout(wait); wait = 0; left = STAY; began = 0; stop(!stopped); });
+[['.prev', -1], ['.next', 1]].forEach(function (b) { var e = root.querySelector(b[0]); if (e) e.addEventListener('click', function () { go(now + b[1], true); chosen(); }); });
+var soon = 0, type = 'mouse';
+root.addEventListener('pointerdown', function (e) { type = e.pointerType; }, true);
+names.forEach(function (b, i) {
+b.addEventListener('pointerenter', function (e) { if (e.pointerType !== 'mouse') return; clearTimeout(soon); soon = setTimeout(function () { go(i); }, 110); });
+b.addEventListener('pointerleave', function () { clearTimeout(soon); });
+b.addEventListener('focus', function () { if (b.matches(':focus-visible')) go(i, false); });
+b.addEventListener('click', function (e) {
+if (type !== 'mouse' && e.detail && i !== now) e.preventDefault();
+go(i, true); chosen();
+if (type !== 'mouse') stage.scrollIntoView({ block: 'nearest', behavior: calm.matches ? 'auto' : 'smooth' });
+});
+});
+[].forEach.call(root.querySelectorAll('.names .key'), function (a) { a.addEventListener('focus', function () { go(names.indexOf(a.previousElementSibling)); }); });
+function hover(el) {
+el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { over = true; shown = 0; arm(); } });
+el.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { over = false; arm(); } });
+}
+if (ring) { hover(root.querySelector('.names')); hover(stage); }
+else cards.forEach(function (c, i) { hover(c); c.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') { clearTimeout(soon); soon = setTimeout(function () { go(i); }, 110); } }); c.addEventListener('pointerleave', function () { clearTimeout(soon); }); c.addEventListener('focusin', function () { go(i); }); });
+root.addEventListener('focusin', function (e) { inside = !turn.contains(e.target) && e.target.matches(':focus-visible'); shown = 0; arm(); });
+root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { inside = false; arm(); } });
+if (ring) {
+root.querySelector('.names').addEventListener('keydown', function (e) {
+var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key], k = names.indexOf(document.activeElement.closest('li').firstElementChild);
+if (!d || k < 0) return; e.preventDefault(); names[(k + d + n) % n].focus();
+});
+var down = null;
+stage.addEventListener('dragstart', function (e) { e.preventDefault(); });
+stage.addEventListener('pointerdown', function (e) { if (e.button) return; down = { x: e.clientX, pos: pos, id: e.pointerId, moved: false }; });
+stage.addEventListener('pointermove', function (e) {
+if (!down || e.pointerId !== down.id) return;
+if (!e.buttons) { up(e); return; }
+var dx = e.clientX - down.x;
+if (!down.moved && Math.abs(dx) < 9) return;
+if (!down.moved) { down.moved = true; cancelAnimationFrame(raf); down.pos = pos; stage.classList.add('drag'); stage.setPointerCapture(e.pointerId); chosen(); }
+pos = down.pos - dx / (stage.clientWidth < 600 ? 210 : 330); if (!calm.matches) place();
+});
+function up(e) {
+if (!down) return; var d = down; down = null; stage.classList.remove('drag');
+if (d.moved) { var dx = e.clientX - d.x, i = Math.round(pos); if (i === Math.round(d.pos) && Math.abs(dx) > 34) i += dx < 0 ? 1 : -1; go(i, true); chosen(); stage.dataset.moved = '1'; setTimeout(function () { delete stage.dataset.moved; }, 60); }
+}
+window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+stage.addEventListener('click', function (e) {
+if (stage.dataset.moved) { e.preventDefault(); e.stopPropagation(); return; }
+if (cards[now].contains(e.target)) return;
+var r = cards[now].getBoundingClientRect();
+if (e.clientX > r.right) go(now + 1, true); else if (e.clientX < r.left) go(now - 1, true); else return;
+chosen();
+}, true);
+window.addEventListener('resize', function () { fit(); place(); });
+} else root.classList.add('lit');
+fit(); go(0); place(); stop(false);
+new IntersectionObserver(function (l) { seen = l[l.length - 1].isIntersecting; if (seen && !document.getElementById('splash')) play(now); arm(); }, { threshold: .25 }).observe(stage);
+document.addEventListener('visibilitychange', arm);
+window.addEventListener('splashgone', function () { cards[now].classList.remove('play'); requestAnimationFrame(function () { play(now); }); arm(); });
+if (calm.addEventListener) calm.addEventListener('change', arm);
 })();
-
 </script>
 <script>
 /* The light on the gems. It rests under the opening screen, out of view, and for visitors who ask for less motion.
