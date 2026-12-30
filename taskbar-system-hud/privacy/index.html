@@ -6,6 +6,7 @@
 <title>Privacy policy: Taskbar System HUD</title>
 <meta name="description" content="What Taskbar System HUD reads, what it keeps on your computer, and when it uses the network. GeodeForge receives nothing."/>
 <link rel="icon" href="/assets/logo-favicon-64.png" type="image/png"/>
+<script src="/assets/icon-glint.js" defer></script>
 <link rel="canonical" href="https://geodeforge.com/taskbar-system-hud/privacy/"/>
 <style>
 :root{
@@ -19,7 +20,11 @@ body{margin:0;font-family:var(--sans);color:var(--text);background:var(--bg);lin
 a{color:var(--ink)}
 h1{font-size:clamp(24px,4vw,34px);font-weight:600;margin:0 0 10px;letter-spacing:-.01em;color:#fff}
 h2{font-size:19px;font-weight:600;margin:28px 0 8px;color:#fff}
+h3{font-size:16.5px;font-weight:600;margin:22px 0 6px;color:#fff}
 p{max-width:68ch;color:var(--muted);margin:0 0 12px}
+ul{max-width:66ch;color:var(--muted);margin:0 0 14px;padding-left:22px}
+li{margin:0 0 5px}
+strong{color:#fff;font-weight:600}
 main{max-width:760px;margin:0 auto;padding:0 20px}
 section{padding:38px 0;border-bottom:1px solid var(--line)}
 .sub{color:var(--muted);margin:0 0 18px;max-width:58ch;font-size:17px}
@@ -29,56 +34,285 @@ footer a{color:var(--muted)}
 .gfband{background:none;display:flex;align-items:center;justify-content:center;
   gap:clamp(10px,2.4vw,24px);padding:14px 16px 9px}
 .gfband img{display:block}
-.gfband .b-wm{height:clamp(19px,3vw,30px);width:auto}
-.gfband .b-cl{height:clamp(38px,6vw,58px);width:auto}
-.gfband .b-st{height:clamp(11px,1.8vw,18px);width:auto}
+.gfband .b-wm{height:clamp(20.27px,3.2vw,32px);width:auto}
+.gfband .b-cl{position:relative;isolation:isolate;flex:none;width:clamp(38px,6vw,58px);height:clamp(38px,6vw,58px);transform:translateX(.56%)}
+.gfband .b-cl img{width:100%;height:100%}
+.gfband{position:relative}
+.gfband::before{content:"";position:absolute;left:0;right:0;top:50%;height:110px;transform:translateY(-50%);z-index:-1;pointer-events:none;background:url(/assets/band-velvet.webp) 50% 50%/min(108vw,1040px) 100% no-repeat}
+.gfband~.gfband::before{top:calc(50% - 55px);bottom:0;height:auto;transform:none;background-position:50% 0;background-size:min(108vw,1040px) 110px}
+.gemlight{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-mask:var(--gems) 0 0/100% 100% no-repeat;mask:var(--gems) 0 0/100% 100% no-repeat}
+.gemlight::-webkit-media-controls{display:none!important}
+.gfband .gemlight{--gems:url(/assets/gems-band.webp)}
+@media (prefers-reduced-motion:reduce){.gemlight{display:none}}
+.gfband .b-st{height:clamp(14.67px,2.4vw,24px);width:auto}
 @media print{.gfband{display:none}}
 </style>
 </head>
 <body>
 
 <a class="gfband" href="/" aria-label="GeodeForge, home">
-  <img class="b-wm" src="/assets/band-wordmark.webp" alt="" width="588" height="96"/>
-  <img class="b-cl" src="/assets/band-cluster.webp" alt="" width="320" height="320"/>
-  <img class="b-st" src="/assets/band-strap.webp" alt="" width="649" height="56"/>
+  <img class="b-wm" src="/assets/band-wordmark.svg" alt="" width="183" height="32"/>
+  <span class="b-cl"><img src="/assets/gems-band.webp" alt="" width="320" height="320"/><video class="gemlight" autoplay muted loop playsinline disablepictureinpicture tabindex="-1" aria-hidden="true"><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.av1.mp4" type='video/mp4; codecs="av01.0.00M.08"'/><source media="(prefers-reduced-motion:no-preference)" src="/assets/band-light.mp4" type="video/mp4"/></video></span>
+  <img class="b-st" src="/assets/band-strap.svg" alt="" width="203" height="24"/>
 </a>
 
 <main>
   <section>
     <h1>Taskbar System HUD: privacy policy</h1>
-    <p class="sub">The program works like the dashboard of a car: it shows you the readings, and it reports to nobody. Last updated 24 December 2026.</p>
+    <p class="sub">The program works like the dashboard of a car: it shows you the readings, and it sends none of them to GeodeForge, its maker. Last updated 31 December 2026.</p>
 
-    <h2>GeodeForge receives nothing</h2>
-    <p>Taskbar System HUD has no account, no advertising, no analytics and no crash reports. We cannot see that you use it, and we receive none of its readings.</p>
+    <h2 id="geodeforge-receives-nothing">GeodeForge receives nothing</h2>
+    <p>Taskbar System HUD has no account and no advertising. It does not tell us or anyone else how you use it (analytics), and it sends no crash reports. We cannot see that you use it, and we receive none of its readings.</p>
 
-    <h2>What it reads and keeps on your computer</h2>
-    <p>The program reads how busy your processor, memory, graphics chip and network are, their temperatures where the computer gives them, the space and health of your drives, and how many Windows updates are waiting. The log is off until you turn it on. If you keep one, those readings are saved on your computer, together with the speed of the network you are connected to and, unless you turn that off, its name. Your settings are kept there too, including the addresses of any other computers you list. You choose how long the log is kept.</p>
-    <p>The version from the Microsoft Store keeps its log and its settings in its own private place, and Windows deletes both when you uninstall it. The version you download from GitHub removes its settings when you uninstall it and asks whether to delete the log as well.</p>
+    <h2 id="what-it-reads">What it reads</h2>
+    <p>The program reads:</p>
+    <ul>
+      <li>how busy your processor, memory, graphics chip, disks and network are</li>
+      <li>their temperatures, where the computer gives them</li>
+      <li>the space and health of your drives</li>
+      <li>what your computer reports of the power it uses</li>
+      <li>on Linux, the state of groups of disks that work as one (RAID and ZFS)</li>
+      <li>how many programs run, and how long the computer has been running</li>
+      <li>how many updates are waiting, and whether the computer needs a restart</li>
+      <li>how full and how worn a battery is, and whether the computer runs on it</li>
+      <li>the names of your processor, graphics chip and network adapter, and on Windows the name of your network</li>
+      <li>on Windows, the notes in its System log on how the computer stopped</li>
+    </ul>
+    <p>If you ask for it, the program also looks at:</p>
+    <ul>
+      <li>whether the services and programs you name are running</li>
+      <li>the addresses to which your computer has open connections, while you show the top speed of your connection. With them, the program checks whether your computer is connected to a device on your own network. A copy from such a device says nothing about the speed of your internet connection. The program neither keeps nor sends these addresses</li>
+      <li>with the optional helper on Linux, which containers have stopped or are not running as they should</li>
+      <li>whether the antivirus, the firewall and BitLocker, the drive encryption of Windows, are on</li>
+    </ul>
 
-    <h2>When it uses the network</h2>
-    <p>As it comes, the version you download from GitHub makes no network connections. The version from the Microsoft Store has Windows ask the Store once a day whether an update is waiting, and you can turn that off in its menu. If you turn on the same choice in the download, it asks GitHub once a day for the number of the latest version, and GitHub sees your internet address. Everything else that uses the network is something you turn on.</p>
-    <p>If you show the top speed line, or measure the speed yourself, the program downloads 50 MB from the speed test service of Cloudflare. As with any download, Cloudflare sees your internet address; <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">its privacy policy</a> applies to that.</p>
-    <p>If you list other computers, the program asks each one for its readings at the address you typed. It sends nothing about your own computer. If you press Wake, it sends a wake signal on your local network.</p>
-    <p>If you share your meters, any computer that can reach the address you chose can read them. They include the name of your computer, its readings, the space, model and health of its drives, how long it has been running, and whether updates or a restart are waiting; the hardware address of your network adapter is added only if you allow others to wake the computer. Sharing has no password and is not encrypted, so please use an address that only your own devices can reach.</p>
+    <h2 id="what-it-keeps-on-your-computer">What it keeps on your computer</h2>
+    <h3 id="the-log">The log</h3>
+    <p>On Windows, the program keeps no log until you turn the log on. On Linux, it keeps one from the start. The log is saved on your computer, and you choose how long it is kept, up to ten years. It is one year unless you change it.</p>
+    <p>If you keep a log, it holds:</p>
+    <ul>
+      <li>how busy the processor, memory, graphics chip and network are</li>
+      <li>the temperatures</li>
+      <li>the number of running programs</li>
+      <li>an estimate of the power the computer uses</li>
+    </ul>
+    <p>It holds the same for the other computers you list.</p>
+    <p>It also holds:</p>
+    <ul>
+      <li>the names of your processor, graphics chip and network adapter</li>
+      <li>the kind of connection, such as Wi-Fi</li>
+      <li>on Windows, the name of the network, unless you turn that off</li>
+      <li>the top speed of your connection, if you have it measured</li>
+    </ul>
+    <h3 id="where-the-log-is-on-windows">Where the log is on Windows</h3>
+    <p>Today's part of the log is kept in the program's own folder. When a day is over, it goes to a folder in your Documents, or to another folder that you choose. If a service such as OneDrive copies that folder, it copies the log too.</p>
+    <p>A small file in that folder holds a number that tells the program which computer the log belongs to. It is made from the number that Windows gave the computer. The number from Windows cannot be found from it.</p>
+    <h3 id="the-diary">The diary</h3>
+    <p>While you keep a log, the program also keeps a diary beside it. You cannot turn the diary off separately. It writes a line, with date and time, when something changes on your computer or on one you list. It notes:</p>
+    <ul>
+      <li>when a computer, the router, the internet or a device stops answering, and when it answers again</li>
+      <li>when a computer starts</li>
+      <li>how this computer had stopped, each time it starts. The program reads this from Windows' own System log or, on Linux, from a note that it leaves for itself.</li>
+      <li>when a computer in your list gets another name</li>
+      <li>when this computer was asleep or off, or the program was closed</li>
+      <li>when updates are waiting or the computer needs a restart, and when that is no longer so</li>
+      <li>when a warning begins or ends, also one that you turned off or dismissed</li>
+      <li>when the state of a service, your protection, a disk, a battery or a temperature reading changes</li>
+    </ul>
+    <p>Once a day, the diary notes the free space of each drive. It also notes the top speed, if you have it measured. For some solid-state disks in Linux computers, it also notes how much of their promised life is used.</p>
+    <p>The diary holds the names of your computers, drives, disks, services and devices. It also holds the names of containers, which are programs that run in a closed package of their own on a Linux computer. If you gave a device or an internet address no name, the diary holds its address. For each computer in your list, it also holds a number worked out from its address.</p>
+    <p>The diary is a plain text file for each day, in the same folders as the log. It is kept as long as the log and deleted with it. It is not encrypted. The program does not send it to anyone by itself. The web page of the Linux version shows it, and an assistant gets a part of it if you connect one.</p>
+    <h3 id="your-settings">Your settings</h3>
+    <p>Your settings are kept on your computer too. They include:</p>
+    <ul>
+      <li>the addresses of any other computers you list</li>
+      <li>on Windows, the hardware addresses that the Wake button needs. A hardware address is the fixed number of a network adapter</li>
+      <li>the names and addresses of what you have watched</li>
+      <li>the address for alerts on your phone, and the access token, which works like a password</li>
+    </ul>
+    <p>On Windows, the token is encrypted with a key that belongs to your Windows account. Programs that run under your account can still read it. An administrator of the computer can also get at it.</p>
+    <p>The program also keeps what it has already told you about, and which warnings you dismissed. It keeps these as numbers without names.</p>
+    <p>If you add the service for the processor's temperature, it keeps its latest reading in the Windows registry, where Windows keeps settings. Windows clears that reading at each restart.</p>
+    <h3 id="what-is-deleted-when-you-uninstall-it-on-windows">What is deleted when you uninstall it on Windows</h3>
+    <ul>
+      <li><strong>The version from the Microsoft Store:</strong> Windows deletes its settings and today's part of the log, with any days that were still waiting to be moved. The finished days stay in the folder in your Documents, or in the one you chose, until you delete them. A service of the program that you added stays too, because this version cannot remove it. If it is the one that shares readings, it goes on answering at its address. The guide "<a href="https://github.com/GeodeForge/taskbar-system-hud#remove-it" rel="noopener">Remove Taskbar System HUD</a>" says how to remove one.</li>
+      <li><strong>The version you download from GitHub:</strong> it removes its settings, and it asks whether to delete the whole log as well. At first, both versions keep their finished days in the same folder. If you have both and choose "Yes", the finished days of the Store version in that folder are deleted too. If you added a service of the program, Windows asks for your approval to remove that too. If you decline, the service stays, and the one that shares readings goes on answering at its address. If another person on the computer added the service that shares readings, it stays as well.</li>
+    </ul>
+    <h3 id="if-other-people-use-the-computers-you-watch">If other people use the computers you watch</h3>
+    <p>The log and the diary show when a computer was running and how busy it was, so they can show when somebody used it. If other people use the computers you watch, such as family or staff, tell them what is kept, and keep it no longer than you need. If you do this for a business, that business is responsible for the data under data protection law. We never receive it.</p>
 
-    <h2>If you connect an AI assistant</h2>
-    <p>The program can give an assistant on your computer a report of the log. It is connected to nothing until you connect it yourself. The report leaves out the name and the speed of your network. An assistant usually sends what it reads to the company that runs it, and the terms of that company then apply.</p>
+    <h2 id="when-it-uses-the-network">When it uses the network</h2>
+    <h3 id="without-any-choice-of-yours">Without any choice of yours</h3>
+    <p>Until you change something, the version you download from GitHub makes no network connections.</p>
+    <p>The version from the Microsoft Store has Windows ask the Store once a day whether an update is waiting. To turn that off, right-click the meters and untick "Tell me when there is a new version". If you tick the same line in the download, it asks GitHub once a day for the number of the latest version, and GitHub sees your internet address.</p>
+    <p>Everything else that uses the network is something you turn on.</p>
+    <h3 id="measuring-your-top-speed">Measuring your top speed</h3>
+    <p>If you show the top speed line, or measure the speed yourself, the program downloads from the speed test service of Cloudflare until the speed is level. It never downloads more than 150 MB at a time. While the line is shown, it measures again every hour, unless you choose another time. As with any download, Cloudflare sees your internet address. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Its privacy policy</a> applies to that.</p>
+    <h3 id="other-computers-you-list">Other computers you list</h3>
+    <p>If you list other computers, the program asks each one for its readings at the address you typed. It sends nothing about your own computer.</p>
+    <p>On Windows, the program also has Windows ask your local network for the hardware address of each listed computer there. The Wake button needs it. If you press Wake, the program sends a wake signal on your local network.</p>
+    <p>If you list a computer by a name, the name is looked up through your usual name server, which finds the address for a name. This happens once a minute on Windows, every five minutes on Linux, and every half minute while that computer does not answer.</p>
+    <h3 id="watching-the-internet">Watching the internet</h3>
+    <p>If you have the internet watched, the program sends a small signal, a ping, every ten seconds. It goes to 1.1.1.1, a public address run by Cloudflare, or to another address that you type. If there is no answer, the program opens a connection there and closes it without sending anything. Neither holds anything about you or your computer. Cloudflare, or whoever runs the address you typed, does see your internet address.</p>
+    <p>If you leave that address at 1.1.1.1 and it does not answer, the program also asks 9.9.9.9, a public address run by Quad9, in the same two ways. It does so only while the first does not answer. Quad9 then sees your internet address, and nothing else about you or your computer is sent. If you typed an address of your own, no second address is asked. A port is a number behind the address, such as :443. If you typed one, the program opens a connection there instead of sending a ping, and closes it without sending anything. If you typed a name, it is looked up through your usual name server.</p>
+    <h3 id="watching-your-router-and-devices">Watching your router and devices</h3>
+    <p>The router and the devices you name get the same ping. A device that you typed with a port gets a connection at that port instead, closed without sending anything. If you have only the internet or a device watched, the program asks the router too. A name you typed is looked up through your usual name server.</p>
+    <p>Watching services, programs and protection sends nothing.</p>
+    <h3 id="alerts-on-your-phone">Alerts on your phone</h3>
+    <p>If you set up alerts on your phone, each alert goes to the address you typed, with the name of the computer and what needs attention. If you gave an access token, it is sent with each alert.</p>
+    <p>An alert can also be about a computer in your list that stops answering. If that computer ran on its battery, the alert also says how full the battery was. The rest of what such a computer reports, such as a drive that is low on space, is sent only if you turn that on.</p>
+    <p>The alerts go through ntfy, a free app for phones. The address belongs to an ntfy server, which passes them on. It can be your own or somebody else's. The alerts can be read by:</p>
+    <ul>
+      <li>whoever runs that server, who also sees your internet address</li>
+      <li>anyone who knows the address, if the server asks for no password</li>
+    </ul>
+    <p>If you use ntfy's own public server with its app from an app store, the text also passes through Google or Apple. If the address begins with http://, neither the alert nor the token is encrypted on its way.</p>
+    <h3 id="sharing-your-meters">Sharing your meters</h3>
+    <p>If you share your meters, any computer that can reach the address you chose can read them. It can also keep them, in a log and a diary of its own. Sharing has no password and is not encrypted, so please use an address that only your own devices can reach.</p>
+    <p>The meters include:</p>
+    <ul>
+      <li>the name of your computer and its readings</li>
+      <li>the space, model and health of its drives</li>
+      <li>a short number for each disk, made from its serial number, that tells two disks of one model apart. The serial number cannot be found from it.</li>
+      <li>how long it has been running</li>
+      <li>how many updates are waiting, and whether the computer needs a restart</li>
+      <li>whether a part of the computer, such as the graphics chip, has not answered for a while, but not which part</li>
+      <li>its battery</li>
+      <li>an estimate of the power it uses</li>
+      <li>the top speed, if you show it</li>
+      <li>the version of the program</li>
+    </ul>
+    <p>They also include what you have watched:</p>
+    <ul>
+      <li>the names of the services, programs and devices, and whether each one runs or answers</li>
+      <li>how the router and the internet answer</li>
+      <li>whether the antivirus, the firewall and BitLocker are on</li>
+    </ul>
+    <p>The address of a device, or an internet address that you typed, is included only if you gave it no name of its own. The hardware address of your network adapter is added only if you allow others to wake the computer.</p>
+    <h3 id="sharing-while-nobody-is-signed-in">Sharing while nobody is signed in</h3>
+    <p>The Windows version you download from GitHub can also share the main readings while nobody is signed in. A small Windows service does this, and it is there only if you ask for it and approve it. It answers at the address you chose, at any hour. It also answers while you are signed in, whenever your meters are closed or do not share at that address. To stop the service from sharing, remove it. It has no password and is not encrypted.</p>
+    <p>The service gives:</p>
+    <ul>
+      <li>the name of the computer and the version of the program</li>
+      <li>how busy the processor, memory, graphics chip, disks and network are</li>
+      <li>how many programs run</li>
+      <li>the temperatures</li>
+      <li>the space on the drives</li>
+      <li>how long the computer has been running</li>
+      <li>whether the computer needs a restart</li>
+      <li>how full a battery is and whether it is plugged in</li>
+    </ul>
+    <p>It leaves out the rest, such as the power, the waiting updates, the health of the disks and what you have watched. It writes nothing down.</p>
+    <p>Windows keeps what the service needs in its list of services. Everyone with an account on that computer can read it there:</p>
+    <ul>
+      <li>the address</li>
+      <li>which meters you do not show, and whether you show temperatures</li>
+      <li>the number of your Windows account</li>
+      <li>the version of the program</li>
+    </ul>
 
-    <h2>The Microsoft Store and GitHub</h2>
-    <p>In the Microsoft Store the program is published under the name Geode Dev, by the maker of GeodeForge, and this policy covers both versions. If you install the program from the Store, Microsoft keeps its own records of that, under <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">its privacy statement</a>. It may show us totals, such as the number of installs and crashes. GitHub does the same for downloads, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own</a>.</p>
+    <h2 id="the-linux-version">The Linux version</h2>
+    <h3 id="what-it-keeps-and-who-can-read-it">What it keeps, and who can read it</h3>
+    <p>Each day of its log and diary is kept for a year unless you change that. To keep none, write Logs = 0 in its settings file.</p>
+    <p>The settings, the log and the diary are in /var/lib/taskbar-system-hud. Everyone with an account on that computer can read them there. If you add the optional helper, they can also read what it found last:</p>
+    <ul>
+      <li>the model and health of each disk, its short number, and how much of its promised life it has used, if the disk says so</li>
+      <li>how many disks are asleep</li>
+      <li>the names of containers that have stopped or are not running as they should</li>
+      <li>the power that the processor and the memory use</li>
+      <li>what the helper could not read</li>
+    </ul>
+    <p>The access token for your phone is not encrypted. Who can read it depends on how you give it:</p>
+    <ul>
+      <li>With the command in the guide "<a href="https://github.com/GeodeForge/taskbar-system-hud#all-the-guides" rel="noopener">Watch from Linux</a>", only the administrator and the program's own account can read it. It is sent only to the server that you gave it for.</li>
+      <li>In the settings file, everyone with an account on that computer can read it. It is sent to whatever address for alerts stands in that file.</li>
+    </ul>
+    <p>The settings, the log, the diary and the token stay there if you remove the program, unless you ask for them to be deleted too.</p>
+    <h3 id="its-web-page">Its web page</h3>
+    <p>The program can show its readings, its log and its diary on a web page, and it shares its meters at the same address. It does neither until you give it an address. The page has no password and is not encrypted, so please give an address that only your own devices can reach.</p>
+    <p>The page gives what is listed above under "<a href="#sharing-your-meters">Sharing your meters</a>", with two differences. It does not give the antivirus, the firewall and BitLocker of the Linux computer itself. It gives the model and health of the disks, and their short numbers, only if you add the optional helper.</p>
+    <p>It also gives:</p>
+    <ul>
+      <li>the name of the processor</li>
+      <li>the kind of connection, and the names of the network adapters and of their drivers, the software that runs them</li>
+      <li>the amount of memory</li>
+      <li>how full a backup battery (UPS) is</li>
+      <li>the kinds of warning you turned off</li>
+      <li>the limits at which it marks a hot chip and a worn battery</li>
+    </ul>
+    <p>If you add the optional helper, the page also gives:</p>
+    <ul>
+      <li>how much of its promised life a solid-state disk (SSD) has used, if the disk says so</li>
+      <li>the names of containers that have stopped or are not running as they should</li>
+      <li>what the helper could not read</li>
+    </ul>
+    <h3 id="other-computers-on-its-web-page">Other computers on its web page</h3>
+    <p>If you list other computers, whoever can open the page sees them too, now and as far back as the log goes. It shows everything that a computer shares, and what the diary says of it. A computer's hardware address is not passed on. If a computer in your list has never given its name, the page shows the address you typed for it.</p>
 
-    <h2>Questions</h2>
-    <p>If you write to <a href="mailto:hello@geodeforge.com">hello@geodeforge.com</a>, we receive your message and your address, and we use them only to answer you. You need not take our word for any of this: <a href="https://github.com/GeodeForge/taskbar-system-hud" rel="noopener">the source is on GitHub</a>, and you can read every line. If this policy changes, the new text and its date will be on this page.</p>
+    <h2 id="if-you-connect-an-ai-assistant">If you connect an AI assistant</h2>
+    <p>The program can give an assistant on your computer a report of the log. It is connected to nothing until you connect it yourself.</p>
+    <ul>
+      <li>The report leaves out the name and the speed of your network.</li>
+      <li>It gives how busy your computers were, their temperatures and the power they used.</li>
+      <li>It gives a part of the diary for that time, with the names of your computers, drives, disks, services, containers and devices. If you gave a device or an internet address no name, the report gives its address.</li>
+    </ul>
+    <p>If a computer shares its meters, an assistant that can run commands can read them too, as they are at that moment. That gives it more than the report does, such as the speed of your network.</p>
+    <p>An assistant usually sends what it reads to the company that runs it, and the terms of that company then apply.</p>
+
+    <h2 id="the-microsoft-store-and-github">The Microsoft Store and GitHub</h2>
+    <p>In the Microsoft Store, the program is published under the name Geode Dev, by the maker of GeodeForge, and this policy covers both versions.</p>
+    <p>If you install the program from the Store, Microsoft keeps its own records of that, under <a href="https://privacy.microsoft.com/privacystatement" rel="noopener">its privacy statement</a>. It may show us totals, such as the number of installs and crashes. GitHub also keeps its own records of downloads, under <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener">its own privacy statement</a>. It may show us totals too.</p>
+
+    <h2 id="questions">Questions</h2>
+    <p>If you write to <a href="mailto:hud@geodeforge.com">hud@geodeforge.com</a>, we receive your message and your address, and we use them only to answer you. You need not take our word for any of this: <a href="https://github.com/GeodeForge/taskbar-system-hud" rel="noopener">the source is on GitHub</a>, and you can read every line. If this policy changes, the new text and its date will be on this page.</p>
   </section>
 </main>
 
 <footer>
   <span>
     <a href="https://github.com/GeodeForge" rel="noopener">GitHub</a> &middot;
-    <a href="mailto:hello@geodeforge.com">hello@geodeforge.com</a>
+    <a href="mailto:hud@geodeforge.com">hud@geodeforge.com</a>
   </span>
   <span>&copy; 2026 GeodeForge</span>
 </footer>
+
+<script>
+/* The light on the gems. It rests under the opening screen, out of view, and for visitors who ask for less motion.
+   It stops for good after two minutes. */
+(function () {
+  if (!window.matchMedia || !window.IntersectionObserver) return;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)');
+  var films = [].slice.call(document.querySelectorAll('video.gemlight'));
+  var over = false, ending = false;
+  function update() {
+    var splash = document.getElementById('splash');
+    films.forEach(function (v) {
+      var first = splash && splash.contains(v);
+      var go = !over && !calm.matches && v.inView && (first || !splash);
+      if (go && v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else if (!go && !v.paused) v.pause();
+    });
+  }
+  var eye = new IntersectionObserver(function (list) {
+    list.forEach(function (e) { e.target.inView = e.isIntersecting; });
+    update();
+  });
+  /* The film shows the gems in moving light over the still picture. It fades in when it starts to play and fades out at the end. */
+  films.forEach(function (v) {
+    v.style.transition = 'opacity .6s';
+    if (v.paused || v.readyState < 3) v.style.opacity = 0;
+    v.addEventListener('playing', function () { if (!ending) v.style.opacity = 1; });
+    v.addEventListener('play', update); eye.observe(v);
+  });
+  if (calm.addEventListener) calm.addEventListener('change', update);
+  window.addEventListener('splashgone', update);
+  setTimeout(function () {
+    ending = true;
+    films.forEach(function (v) { v.style.opacity = 0; });
+    setTimeout(function () { over = true; update(); films.forEach(function (v) { v.style.display = 'none'; }); }, 800);
+  }, 120000);
+})();
+</script>
 
 </body>
 </html>
